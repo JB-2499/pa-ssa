@@ -81,7 +81,7 @@ public class RespostaServiceImpl implements RespostaService {
         if (!usuarioRepository.existsById(usuarioId)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuário não encontrado");
         }
-        return respostaRepository.findByIdOrderByRespondidaEmDesc(usuarioId);
+        return respostaRepository.findByUsuario_IdOrderByRespondidaEmDesc(usuarioId);
     }
 
     @Override

@@ -11,5 +11,5 @@ public interface AlternativaRepository extends JpaRepository<Alternativa, Intege
 
     List<Alternativa> findByQuestao_Id(Integer id);
 
-    boolean existsByIdAndLetra(Integer id, String letra);
+    boolean existsByQuestao_IdAndLetra(Integer questaoId, String letra);
 }

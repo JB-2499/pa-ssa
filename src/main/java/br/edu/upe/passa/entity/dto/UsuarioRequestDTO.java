@@ -1,18 +1,15 @@
 package br.edu.upe.passa.entity.dto;
 
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Past;
+import jakarta.validation.constraints.*;
 
 import java.time.LocalDate;
 
 public record UsuarioRequestDTO(
-        @NotBlank String nomeUsuario,
-        @NotBlank @Email String email,
+        @NotBlank @Size(max = 50) String nomeUsuario,
+        @NotBlank @Email @Size(max = 50) String email,
         @NotBlank String senha,
         @NotNull @Past LocalDate dataNascimento,
-        @NotBlank String escola,
+        @NotBlank @Size(max = 150) String escola,
         @NotBlank String serie
 ) {
 }

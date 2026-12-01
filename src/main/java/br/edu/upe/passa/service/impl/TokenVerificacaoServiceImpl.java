@@ -70,6 +70,9 @@ public class TokenVerificacaoServiceImpl implements TokenVerificacaoService {
     @Override
     @Transactional(readOnly = true)
     public List<TokenVerificacao> listarPorUsuario(Integer usuarioId) {
+        if (!usuarioRepository.existsById(usuarioId)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuário não encontrado");
+        }
         return tokenVerificacaoRepository.findByUsuarioId(usuarioId);
     }
 }

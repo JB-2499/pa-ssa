@@ -52,10 +52,10 @@ public class AlternativaServiceImpl implements AlternativaService {
                         "Questão não encontrada"
                 ));
 
-        if (alternativaRepository.existsByIdAndLetra(dto.id(), dto.letra())) {
+        if (alternativaRepository.existsByQuestao_IdAndLetra(dto.id(), dto.letra())) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
-                    "A questão já possui uma alternativa com a letra " + dto.letra()
+                    "Já existe uma alternativa com esta letra para esta questão"
             );
         }
 
@@ -80,10 +80,10 @@ public class AlternativaServiceImpl implements AlternativaService {
         }
 
         if (!existente.getLetra().equals(dto.letra())
-                && alternativaRepository.existsByIdAndLetra(dto.id(), dto.letra())) {
+                && alternativaRepository.existsByQuestao_IdAndLetra(dto.id(), dto.letra())) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
-                    "A questão já possui uma alternativa com a letra " + dto.letra()
+                    "Já existe uma alternativa com esta letra para esta questão"
             );
         }
 

@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface RespostaRepository extends JpaRepository<Resposta, Integer> {
 
-    List<Resposta> findByIdOrderByRespondidaEmDesc(Integer id);
+    List<Resposta> findByUsuario_IdOrderByRespondidaEmDesc(Integer id);
 
     List<Resposta> findByTentativaId(Integer tentativaId);
 

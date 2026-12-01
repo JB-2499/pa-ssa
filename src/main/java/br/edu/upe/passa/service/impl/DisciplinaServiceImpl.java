@@ -1,6 +1,8 @@
 package br.edu.upe.passa.service.impl;
 
+import br.edu.upe.passa.entity.Area;
 import br.edu.upe.passa.entity.Disciplina;
+import br.edu.upe.passa.repository.AreaRepository;
 import br.edu.upe.passa.repository.DisciplinaRepository;
 import br.edu.upe.passa.service.DisciplinaService;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +18,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class DisciplinaServiceImpl implements DisciplinaService {
 
+    private final AreaRepository areaRepository;
     private final DisciplinaRepository disciplinaRepository;
 
     @Override
@@ -45,6 +48,13 @@ public class DisciplinaServiceImpl implements DisciplinaService {
             );
         }
 
+        Area area = areaRepository.findById(disciplina.getArea().getId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Área não encontrada"
+                ));
+        disciplina.setArea(area);
+
         return disciplinaRepository.save(disciplina);
     }
 
@@ -55,7 +65,12 @@ public class DisciplinaServiceImpl implements DisciplinaService {
         Disciplina existente = buscarPorId(id);
 
         existente.setNome(disciplina.getNome());
-        existente.setArea(disciplina.getArea());
+        Area area = areaRepository.findById(disciplina.getArea().getId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Área não encontrada"
+                ));
+        existente.setArea(area);
 
         return disciplinaRepository.save(existente);
     }
