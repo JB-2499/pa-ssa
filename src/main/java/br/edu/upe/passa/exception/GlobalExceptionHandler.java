@@ -9,6 +9,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.validation.ObjectError;
 import org.springframework.validation.method.ParameterErrors;
@@ -166,5 +168,15 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     private String caminho(WebRequest request) {
         return ((ServletWebRequest) request).getRequest().getRequestURI();
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ApiError> tratarAcessoNegado(AccessDeniedException ex, HttpServletRequest request) {
+        return responder(HttpStatus.FORBIDDEN, "Você não tem permissão para acessar este recurso", request, List.of());
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ApiError> tratarNaoAutenticado(AuthenticationException ex, HttpServletRequest request) {
+        return responder(HttpStatus.UNAUTHORIZED, "Autenticação necessária ou credenciais inválidas", request, List.of());
     }
 }
