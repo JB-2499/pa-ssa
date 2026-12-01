@@ -6,10 +6,10 @@ import java.time.LocalDate;
 
 public record UsuarioRequestDTO(
         @NotBlank @Size(max = 50) String nomeUsuario,
-        @NotBlank @Email String email,
+        @NotBlank @Email @Size(max = 50) String email,
         @NotBlank String senha,
         @NotNull @Past LocalDate dataNascimento,
-        @NotBlank String escola,
+        @NotBlank @Size(max = 150) String escola,
         @NotBlank String serie
 ) {
 }
