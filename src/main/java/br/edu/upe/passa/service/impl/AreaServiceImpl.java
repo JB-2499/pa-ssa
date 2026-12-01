@@ -28,7 +28,7 @@ public class AreaServiceImpl implements AreaService {
         return areaRepository.findById(id).orElseThrow(() ->
                         new ResponseStatusException(
                                 HttpStatus.NOT_FOUND,
-                                "não encontrada"
+                                "Área não encontrada"
                         )
                 );
     }
