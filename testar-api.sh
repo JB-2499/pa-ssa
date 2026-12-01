@@ -22,15 +22,14 @@ tk() { echo "$BODY" | python3 -c 'import sys,json; print(json.load(sys.stdin).ge
 sem_token() { local t="$TOKEN"; TOKEN=""; "$@"; TOKEN="$t"; }
 token_ruim() { local t="$TOKEN"; TOKEN="abc.def.ghi"; "$@"; TOKEN="$t"; }
 
-id() { echo "$BODY" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("id",""))' 2>/dev/null; }
-
 questao() {
-  req 201 POST /api/questoes '{"numero":'$1',"enunciado":"Questão '$1' de teste","letraCorreta":"B","prova":{"id":'$2'},"topico":{"id":'$3'},"alternativas":[{"letra":"A","texto":"opção A"},{"letra":"B","texto":"opção B"},{"letra":"C","texto":"opção C"},{"letra":"D","texto":"opção D"}]}'
+  req 201 POST /api/questoes '{"numero":'$1',"enunciado":"Questão '$1' de teste","letraCorreta":"B","provaId":'$2',"topicoId":'$3',"alternativas":[{"letra":"A","texto":"opção A"},{"letra":"B","texto":"opção B"},{"letra":"C","texto":"opção C"},{"letra":"D","texto":"opção D"}]}'
 }
 
 echo "############ FASE 1: POVOAR A BASE ############"
-echo "== Usuário =="
+echo "== Usuário (cadastro é público) =="
 req 201 POST /api/usuarios '{"nomeUsuario":"aluno'$S'","email":"aluno'$S'@teste.com","senha":"123456","dataNascimento":"2008-05-10","escola":"Escola Teste","serie":"3ª Série"}'
+U=$(id)
 
 echo "== Login =="
 req 401 POST /api/auth/login '{"email":"aluno'$S'@teste.com","senha":"senhaerrada"}'
@@ -40,8 +39,8 @@ req 200 POST /api/auth/login '{"email":"aluno'$S'@teste.com","senha":"123456"}';
 
 echo "== Área > Disciplina > Tópico =="
 req 201 POST /api/areas '{"nome":"Exatas '$S'"}';                                   A=$(id)
-req 201 POST /api/disciplinas '{"nome":"Matemática","area":{"id":'$A'}}';           D=$(id)
-req 201 POST /api/topicos '{"nome":"Funções","disciplina":{"id":'$D'}}';            T=$(id)
+req 201 POST /api/disciplinas '{"nome":"Matemática","areaId":'$A'}';                D=$(id)
+req 201 POST /api/topicos '{"nome":"Funções","disciplinaId":'$D'}';                 T=$(id)
 echo "== Prova > Questões (com alternativas) =="
 req 201 POST /api/provas '{"ano":2025,"serie":"TERCEIRA_SERIE","tempoMinutos":120}'; P=$(id)
 questao 1 $P $T; Q1=$(id)
@@ -71,15 +70,15 @@ req 200 GET  /api/disciplinas
 req 200 GET  /api/disciplinas/$D
 req 200 GET  /api/topicos
 req 200 GET  /api/topicos/$T
-req 200 PUT  /api/topicos/$T '{"id":'$T',"nome":"Funções do 2º grau","disciplina":{"id":'$D'}}'
+req 200 PUT  /api/topicos/$T '{"nome":"Funções do 2º grau","disciplinaId":'$D'}'
 
 echo "== Prova / Questão =="
 req 200 GET  /api/provas
 req 200 GET  /api/provas/$P
 req 200 GET  /api/questoes
 req 200 GET  /api/questoes/$Q1
-req 200 PUT  /api/questoes/$Q1 '{"id":'$Q1',"numero":1,"enunciado":"Enunciado editado","letraCorreta":"B","prova":{"id":'$P'},"topico":{"id":'$T'}}'
-req 400 POST /api/questoes '{"numero":9,"enunciado":"sem alternativas","letraCorreta":"A","prova":{"id":'$P'},"topico":{"id":'$T'}}'
+req 200 PUT  /api/questoes/$Q1 '{"numero":1,"enunciado":"Enunciado editado","letraCorreta":"B","provaId":'$P',"topicoId":'$T',"alternativas":[{"letra":"A","texto":"opção A"},{"letra":"B","texto":"opção B"}]}'
+req 400 POST /api/questoes '{"numero":9,"enunciado":"sem alternativas","letraCorreta":"A","provaId":'$P',"topicoId":'$T'}'
 
 echo "== Alternativa =="
 req 200 GET  "/api/alternativas?questaoId=$Q1"
