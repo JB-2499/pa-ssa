@@ -1,6 +1,8 @@
 package br.edu.upe.passa.service.impl;
 
+import br.edu.upe.passa.entity.Disciplina;
 import br.edu.upe.passa.entity.Topico;
+import br.edu.upe.passa.repository.DisciplinaRepository;
 import br.edu.upe.passa.repository.TopicoRepository;
 import br.edu.upe.passa.service.TopicoService;
 
@@ -17,6 +19,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class TopicoServiceImpl implements TopicoService {
 
+    private final DisciplinaRepository disciplinaRepository;
     private final TopicoRepository topicoRepository;
 
     @Override
@@ -46,6 +49,13 @@ public class TopicoServiceImpl implements TopicoService {
             );
         }
 
+        Disciplina disciplina = disciplinaRepository.findById(topico.getDisciplina().getId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Disciplina não encontrada"
+                ));
+        topico.setDisciplina(disciplina);
+
         return topicoRepository.save(topico);
     }
 
@@ -56,7 +66,12 @@ public class TopicoServiceImpl implements TopicoService {
         Topico existente = buscarPorId(id);
 
         existente.setNome(topico.getNome());
-        existente.setDisciplina(topico.getDisciplina());
+        Disciplina disciplina = disciplinaRepository.findById(topico.getDisciplina().getId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Disciplina não encontrada"
+                ));
+        existente.setDisciplina(disciplina);
 
         return topicoRepository.save(existente);
     }
