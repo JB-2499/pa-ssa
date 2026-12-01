@@ -12,6 +12,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -74,6 +76,8 @@ public class QuestaoServiceImpl implements QuestaoService {
         existente.setProva(questao.getProva());
         existente.setTopico(questao.getTopico());
 
+        atualizarAlternativas(existente, questao.getAlternativas());
+
         return questaoRepository.save(existente);
     }
 
@@ -82,5 +86,25 @@ public class QuestaoServiceImpl implements QuestaoService {
     public void excluir(Integer id) {
         Questao questao = buscarPorId(id);
         questaoRepository.delete(questao);
+    }
+
+    private void atualizarAlternativas(Questao existente, List<Alternativa> novas) {
+        Map<String, Alternativa> porLetra = existente.getAlternativas().stream()
+                .collect(Collectors.toMap(Alternativa::getLetra, a -> a));
+
+        List<String> letrasRecebidas = novas.stream()
+                .map(Alternativa::getLetra)
+                .toList();
+        existente.getAlternativas().removeIf(a -> !letrasRecebidas.contains(a.getLetra()));
+
+        for (Alternativa nova : novas) {
+            Alternativa atual = porLetra.get(nova.getLetra());
+            if (atual != null) {
+                atual.setTexto(nova.getTexto());
+            } else {
+                nova.setQuestao(existente);
+                existente.getAlternativas().add(nova);
+            }
+        }
     }
 }
