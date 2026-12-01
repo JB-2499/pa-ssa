@@ -1,8 +1,12 @@
 package br.edu.upe.passa.service.impl;
 
+import br.edu.upe.passa.entity.Prova;
 import br.edu.upe.passa.entity.Questao;
 import br.edu.upe.passa.entity.Alternativa;
+import br.edu.upe.passa.entity.Topico;
+import br.edu.upe.passa.repository.ProvaRepository;
 import br.edu.upe.passa.repository.QuestaoRepository;
+import br.edu.upe.passa.repository.TopicoRepository;
 import br.edu.upe.passa.service.QuestaoService;
 import lombok.RequiredArgsConstructor;
 
@@ -21,6 +25,8 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class QuestaoServiceImpl implements QuestaoService {
 
+    private final ProvaRepository provaRepository;
+    private final TopicoRepository topicoRepository;
     private final QuestaoRepository questaoRepository;
 
     @Override
@@ -59,6 +65,8 @@ public class QuestaoServiceImpl implements QuestaoService {
         }
 
         validarLetrasUnicas(questao.getAlternativas());
+        questao.setProva(buscarProva(questao.getProva().getId()));
+        questao.setTopico(buscarTopico(questao.getTopico().getId()));
 
         for (Alternativa alternativa : questao.getAlternativas()) {
             alternativa.setQuestao(questao);
@@ -78,8 +86,8 @@ public class QuestaoServiceImpl implements QuestaoService {
         existente.setEnunciado(questao.getEnunciado());
         existente.setLetraCorreta(questao.getLetraCorreta());
         existente.setImagemUrl(questao.getImagemUrl());
-        existente.setProva(questao.getProva());
-        existente.setTopico(questao.getTopico());
+        existente.setProva(buscarProva(questao.getProva().getId()));
+        existente.setTopico(buscarTopico(questao.getTopico().getId()));
 
         atualizarAlternativas(existente, questao.getAlternativas());
 
@@ -123,5 +131,21 @@ public class QuestaoServiceImpl implements QuestaoService {
                 );
             }
         }
+    }
+
+    private Prova buscarProva(Integer id) {
+        return provaRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Prova não encontrada"
+                ));
+    }
+
+    private Topico buscarTopico(Integer id) {
+        return topicoRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Tópico não encontrado"
+                ));
     }
 }
