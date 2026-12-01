@@ -71,6 +71,7 @@ public class UsuarioServiceImpl implements UsuarioService {
         usuarioExistente.setDataNascimento(usuarioAtualizado.getDataNascimento());
         usuarioExistente.setEscola(usuarioAtualizado.getEscola());
         usuarioExistente.setSerie(usuarioAtualizado.getSerie());
+        usuarioExistente.setSenhaHash(usuarioAtualizado.getSenhaHash());
 
         return usuarioRepository.save(usuarioExistente);
     }
