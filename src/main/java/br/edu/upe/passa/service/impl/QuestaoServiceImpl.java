@@ -11,8 +11,10 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -56,6 +58,8 @@ public class QuestaoServiceImpl implements QuestaoService {
             );
         }
 
+        validarLetrasUnicas(questao.getAlternativas());
+
         for (Alternativa alternativa : questao.getAlternativas()) {
             alternativa.setQuestao(questao);
         }
@@ -68,6 +72,7 @@ public class QuestaoServiceImpl implements QuestaoService {
     public Questao atualizar(Integer id, Questao questao) {
 
         Questao existente = buscarPorId(id);
+        validarLetrasUnicas(questao.getAlternativas());
 
         existente.setNumero(questao.getNumero());
         existente.setEnunciado(questao.getEnunciado());
@@ -104,6 +109,18 @@ public class QuestaoServiceImpl implements QuestaoService {
             } else {
                 nova.setQuestao(existente);
                 existente.getAlternativas().add(nova);
+            }
+        }
+    }
+
+    private void validarLetrasUnicas(List<Alternativa> alternativas) {
+        Set<String> letras = new HashSet<>();
+        for (Alternativa alternativa : alternativas) {
+            if (!letras.add(alternativa.getLetra())) {
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Alternativas com letras repetidas: " + alternativa.getLetra()
+                );
             }
         }
     }
