@@ -4,18 +4,24 @@ BASE="${BASE:-http://localhost:8080}"
 S=$RANDOM
 OK=0; FAIL=0
 
+TOKEN=""
+
 req() {
   local esperado="$1" metodo="$2" caminho="$3" corpo="$4" resp
-  if [ -n "$corpo" ]; then
-    resp=$(curl -s -w $'\n%{http_code}' -X "$metodo" "$BASE$caminho" -H 'Content-Type: application/json' -d "$corpo")
-  else
-    resp=$(curl -s -w $'\n%{http_code}' -X "$metodo" "$BASE$caminho")
-  fi
+  local args=(-s -w $'\n%{http_code}' -X "$metodo" "$BASE$caminho" -H 'Content-Type: application/json')
+  [ -n "$TOKEN" ] && args+=(-H "Authorization: Bearer $TOKEN")
+  [ -n "$corpo" ] && args+=(-d "$corpo")
+  resp=$(curl "${args[@]}")
   CODE="${resp##*$'\n'}"; BODY="${resp%$'\n'*}"
   if [ "$CODE" = "$esperado" ]; then OK=$((OK+1)); m="✅"; else FAIL=$((FAIL+1)); m="❌ (esperado $esperado)"; fi
   printf '%s %-6s %-48s -> %s\n' "$m" "$metodo" "$caminho" "$CODE"
   [ "$CODE" != "$esperado" ] && echo "     $BODY" | cut -c1-300
 }
+id() { echo "$BODY" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("id",""))' 2>/dev/null; }
+tk() { echo "$BODY" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("token",""))' 2>/dev/null; }
+sem_token() { local t="$TOKEN"; TOKEN=""; "$@"; TOKEN="$t"; }
+token_ruim() { local t="$TOKEN"; TOKEN="abc.def.ghi"; "$@"; TOKEN="$t"; }
+
 id() { echo "$BODY" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("id",""))' 2>/dev/null; }
 
 questao() {
@@ -25,7 +31,13 @@ questao() {
 echo "############ FASE 1: POVOAR A BASE ############"
 echo "== Usuário =="
 req 201 POST /api/usuarios '{"nomeUsuario":"aluno'$S'","email":"aluno'$S'@teste.com","senha":"123456","dataNascimento":"2008-05-10","escola":"Escola Teste","serie":"3ª Série"}'
-U=$(id)
+
+echo "== Login =="
+req 401 POST /api/auth/login '{"email":"aluno'$S'@teste.com","senha":"senhaerrada"}'
+req 401 POST /api/auth/login '{"email":"naoexiste'$S'@teste.com","senha":"123456"}'
+req 400 POST /api/auth/login '{"email":"invalido","senha":""}'
+req 200 POST /api/auth/login '{"email":"aluno'$S'@teste.com","senha":"123456"}'; TOKEN=$(tk)
+
 echo "== Área > Disciplina > Tópico =="
 req 201 POST /api/areas '{"nome":"Exatas '$S'"}';                                   A=$(id)
 req 201 POST /api/disciplinas '{"nome":"Matemática","area":{"id":'$A'}}';           D=$(id)
@@ -38,6 +50,12 @@ questao 3 $P $T; Q3=$(id)
 echo "Base criada: usuario=$U area=$A disciplina=$D topico=$T prova=$P questoes=$Q1,$Q2,$Q3"
 
 echo; echo "############ FASE 2: TESTAR ############"
+echo "== Segurança: acesso sem permissão =="
+sem_token   req 401 GET  /api/usuarios
+sem_token   req 401 GET  /api/questoes
+sem_token   req 401 POST /api/areas '{"nome":"x"}'
+token_ruim  req 401 GET  /api/usuarios
+
 echo "== Usuário =="
 req 200 GET  /api/usuarios
 req 200 GET  /api/usuarios/$U
