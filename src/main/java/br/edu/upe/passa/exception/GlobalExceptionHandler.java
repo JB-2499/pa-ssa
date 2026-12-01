@@ -26,7 +26,9 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+import tools.jackson.databind.exc.InvalidFormatException;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -100,6 +102,27 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 ? apiError
                 : ApiError.de(status, mensagemPara(ex, status), caminho(request), List.of());
         return super.handleExceptionInternal(ex, corpo, headers, status, request);
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex,
+                                                                  HttpHeaders headers,
+                                                                  HttpStatusCode status,
+                                                                  WebRequest request) {
+        if (ex.getCause() instanceof InvalidFormatException formato
+                && formato.getTargetType() != null
+                && formato.getTargetType().isEnum()) {
+            String campo = formato.getPath().isEmpty()
+                    ? "valor"
+                    : formato.getPath().getLast().getPropertyName();
+            String aceitos = Arrays.toString(formato.getTargetType().getEnumConstants());
+            String mensagem = "Valor inválido para o campo '" + campo + "'. Valores aceitos: " + aceitos;
+
+            ApiError corpo = ApiError.de(status, mensagem, caminho(request),
+                    List.of(new ApiError.CampoInvalido(campo, "Valor inválido")));
+            return handleExceptionInternal(ex, corpo, headers, status, request);
+        }
+        return super.handleHttpMessageNotReadable(ex, headers, status, request);
     }
 
     private String mensagemPara(Exception ex, HttpStatusCode status) {
