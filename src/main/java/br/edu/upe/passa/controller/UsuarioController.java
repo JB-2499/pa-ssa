@@ -7,6 +7,7 @@ import br.edu.upe.passa.service.UsuarioService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,6 +18,7 @@ import java.util.List;
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
+    private final PasswordEncoder passwordEncoder;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -24,7 +26,7 @@ public class UsuarioController {
         Usuario usuario = new Usuario();
         usuario.setNomeUsuario(dto.nomeUsuario());
         usuario.setEmail(dto.email());
-        usuario.setSenhaHash(dto.senha()); // TODO Checkpoint 4: aplicar hash real (Spring Security)
+        usuario.setSenhaHash(passwordEncoder.encode(dto.senha()));
         usuario.setDataNascimento(dto.dataNascimento());
         usuario.setEscola(dto.escola());
         usuario.setSerie(dto.serie());
@@ -50,7 +52,7 @@ public class UsuarioController {
         Usuario usuarioAtualizado = new Usuario();
         usuarioAtualizado.setNomeUsuario(dto.nomeUsuario());
         usuarioAtualizado.setEmail(dto.email());
-        usuarioAtualizado.setSenhaHash(dto.senha());
+        usuarioAtualizado.setSenhaHash(passwordEncoder.encode(dto.senha()));
         usuarioAtualizado.setDataNascimento(dto.dataNascimento());
         usuarioAtualizado.setEscola(dto.escola());
         usuarioAtualizado.setSerie(dto.serie());
