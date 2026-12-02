@@ -21,6 +21,15 @@ id() { echo "$BODY" | python3 -c 'import sys,json; print(json.load(sys.stdin).ge
 tk() { echo "$BODY" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("token",""))' 2>/dev/null; }
 sem_token() { local t="$TOKEN"; TOKEN=""; "$@"; TOKEN="$t"; }
 token_ruim() { local t="$TOKEN"; TOKEN="abc.def.ghi"; "$@"; TOKEN="$t"; }
+como_admin() { local t="$TOKEN"; TOKEN="$TOKEN_ADMIN"; "$@"; TOKEN="$t"; }
+
+# Escrita de conteúdo (área, disciplina, tópico, prova, questão, alternativa) exige ADMIN.
+# O admin é criado na subida da API com ADMIN_EMAIL/ADMIN_SENHA (do .env). Passe os mesmos aqui.
+if [ -z "$ADMIN_EMAIL" ] || [ -z "$ADMIN_SENHA" ]; then
+  echo "Defina ADMIN_EMAIL e ADMIN_SENHA (os mesmos do .env da API). Evite aspas e barra invertida na senha."
+  echo "Exemplo: ADMIN_EMAIL=admin@passa.com ADMIN_SENHA=senha123 ./testar-api.sh"
+  exit 1
+fi
 
 questao() {
   req 201 POST /api/questoes '{"numero":'$1',"enunciado":"Questão '$1' de teste","letraCorreta":"B","provaId":'$2',"topicoId":'$3',"alternativas":[{"letra":"A","texto":"opção A"},{"letra":"B","texto":"opção B"},{"letra":"C","texto":"opção C"},{"letra":"D","texto":"opção D"}]}'
@@ -36,16 +45,19 @@ req 401 POST /api/auth/login '{"email":"aluno'$S'@teste.com","senha":"senhaerrad
 req 401 POST /api/auth/login '{"email":"naoexiste'$S'@teste.com","senha":"123456"}'
 req 400 POST /api/auth/login '{"email":"invalido","senha":""}'
 req 200 POST /api/auth/login '{"email":"aluno'$S'@teste.com","senha":"123456"}'; TOKEN=$(tk)
+echo "== Login do admin =="
+req 200 POST /api/auth/login '{"email":"'$ADMIN_EMAIL'","senha":"'$ADMIN_SENHA'"}'; TOKEN_ADMIN=$(tk)
+if [ -z "$TOKEN_ADMIN" ]; then echo "Sem token de admin: confira ADMIN_EMAIL/ADMIN_SENHA e se a API subiu com eles no .env."; exit 1; fi
 
-echo "== Área > Disciplina > Tópico =="
-req 201 POST /api/areas '{"nome":"Exatas '$S'"}';                                   A=$(id)
-req 201 POST /api/disciplinas '{"nome":"Matemática","areaId":'$A'}';                D=$(id)
-req 201 POST /api/topicos '{"nome":"Funções","disciplinaId":'$D'}';                 T=$(id)
+echo "== Área > Disciplina > Tópico (só admin escreve) =="
+como_admin req 201 POST /api/areas '{"nome":"Exatas '$S'"}';                        A=$(id)
+como_admin req 201 POST /api/disciplinas '{"nome":"Matemática","areaId":'$A'}';     D=$(id)
+como_admin req 201 POST /api/topicos '{"nome":"Funções","disciplinaId":'$D'}';      T=$(id)
 echo "== Prova > Questões (com alternativas) =="
-req 201 POST /api/provas '{"ano":2025,"serie":"TERCEIRA_SERIE","tempoMinutos":120}'; P=$(id)
-questao 1 $P $T; Q1=$(id)
-questao 2 $P $T; Q2=$(id)
-questao 3 $P $T; Q3=$(id)
+como_admin req 201 POST /api/provas '{"ano":2025,"serie":"TERCEIRA_SERIE","tempoMinutos":120}'; P=$(id)
+como_admin questao 1 $P $T; Q1=$(id)
+como_admin questao 2 $P $T; Q2=$(id)
+como_admin questao 3 $P $T; Q3=$(id)
 echo "Base criada: usuario=$U area=$A disciplina=$D topico=$T prova=$P questoes=$Q1,$Q2,$Q3"
 
 echo; echo "############ FASE 2: TESTAR ############"
@@ -55,8 +67,27 @@ sem_token   req 401 GET  /api/questoes
 sem_token   req 401 POST /api/areas '{"nome":"x"}'
 token_ruim  req 401 GET  /api/usuarios
 
+echo "== Autorização por papel: ALUNO não escreve conteúdo (403) =="
+req 403 POST   /api/areas '{"nome":"aluno tentando criar"}'
+req 403 PUT    /api/areas/$A '{"nome":"aluno tentando editar"}'
+req 403 DELETE /api/areas/$A
+req 403 POST   /api/disciplinas '{"nome":"x","areaId":'$A'}'
+req 403 PUT    /api/topicos/$T '{"nome":"x","disciplinaId":'$D'}'
+req 403 POST   /api/provas '{"ano":2025,"serie":"TERCEIRA_SERIE","tempoMinutos":120}'
+req 403 DELETE /api/provas/$P
+req 403 POST   /api/questoes '{"numero":9,"enunciado":"x","letraCorreta":"A","provaId":'$P',"topicoId":'$T'}'
+req 403 DELETE /api/questoes/$Q1
+req 403 POST   /api/alternativas '{"id":'$Q1',"letra":"E","texto":"x"}'
+req 403 GET    /api/usuarios
+echo "== Autorização por papel: ALUNO continua lendo conteúdo (200) =="
+req 200 GET    /api/areas
+req 200 GET    /api/questoes
+echo "== Autorização por papel: ADMIN (200) e limite do admin (403) =="
+como_admin req 200 GET /api/usuarios
+como_admin req 200 GET /api/areas/$A
+como_admin req 403 GET /api/usuarios/$U
+
 echo "== Usuário =="
-req 200 GET  /api/usuarios
 req 200 GET  /api/usuarios/$U
 req 200 PUT  /api/usuarios/$U '{"nomeUsuario":"aluno'$S'","email":"aluno'$S'@teste.com","senha":"654321","dataNascimento":"2008-05-10","escola":"Escola Nova","serie":"3ª Série"}'
 req 403 GET  /api/usuarios/999999
@@ -70,23 +101,23 @@ req 200 GET  /api/disciplinas
 req 200 GET  /api/disciplinas/$D
 req 200 GET  /api/topicos
 req 200 GET  /api/topicos/$T
-req 200 PUT  /api/topicos/$T '{"nome":"Funções do 2º grau","disciplinaId":'$D'}'
+como_admin req 200 PUT /api/topicos/$T '{"nome":"Funções do 2º grau","disciplinaId":'$D'}'
 
 echo "== Prova / Questão =="
 req 200 GET  /api/provas
 req 200 GET  /api/provas/$P
 req 200 GET  /api/questoes
 req 200 GET  /api/questoes/$Q1
-req 200 PUT  /api/questoes/$Q1 '{"numero":1,"enunciado":"Enunciado editado","letraCorreta":"B","provaId":'$P',"topicoId":'$T',"alternativas":[{"letra":"A","texto":"opção A"},{"letra":"B","texto":"opção B"}]}'
-req 400 POST /api/questoes '{"numero":9,"enunciado":"sem alternativas","letraCorreta":"A","provaId":'$P',"topicoId":'$T'}'
+como_admin req 200 PUT  /api/questoes/$Q1 '{"numero":1,"enunciado":"Enunciado editado","letraCorreta":"B","provaId":'$P',"topicoId":'$T',"alternativas":[{"letra":"A","texto":"opção A"},{"letra":"B","texto":"opção B"}]}'
+como_admin req 400 POST /api/questoes '{"numero":9,"enunciado":"sem alternativas","letraCorreta":"A","provaId":'$P',"topicoId":'$T'}'
 
 echo "== Alternativa =="
 req 200 GET  "/api/alternativas?questaoId=$Q1"
-req 201 POST /api/alternativas '{"id":'$Q1',"letra":"E","texto":"opção E"}';        AL=$(id)
+como_admin req 201 POST /api/alternativas '{"id":'$Q1',"letra":"E","texto":"opção E"}'; AL=$(id)
 req 200 GET  /api/alternativas/$AL
-req 200 PUT  /api/alternativas/$AL '{"id":'$Q1',"letra":"E","texto":"opção E editada"}'
-req 409 POST /api/alternativas '{"id":'$Q1',"letra":"A","texto":"duplicada"}'
-req 400 POST /api/alternativas '{"id":'$Q1',"letra":"Z","texto":"letra inválida"}'
+como_admin req 200 PUT  /api/alternativas/$AL '{"id":'$Q1',"letra":"E","texto":"opção E editada"}'
+como_admin req 409 POST /api/alternativas '{"id":'$Q1',"letra":"A","texto":"duplicada"}'
+como_admin req 400 POST /api/alternativas '{"id":'$Q1',"letra":"Z","texto":"letra inválida"}'
 
 echo "== Simulado + questões do simulado =="
 req 201 POST /api/simulados '{"usuarioId":'$U',"nome":"Simulado 1","tempoLimiteMinutos":60}'; SIM=$(id)
@@ -186,14 +217,14 @@ if [ "$LIMPAR" = "1" ]; then
   req 204 DELETE /api/simulados/$SIM
   req 204 DELETE /api/atividades/$AT
   req 204 DELETE /api/metas/$M
-  req 204 DELETE /api/alternativas/$AL
-  req 204 DELETE /api/questoes/$Q1
-  req 204 DELETE /api/questoes/$Q2
-  req 204 DELETE /api/questoes/$Q3
-  req 204 DELETE /api/provas/$P
-  req 204 DELETE /api/topicos/$T
-  req 204 DELETE /api/disciplinas/$D
-  req 204 DELETE /api/areas/$A
+  como_admin req 204 DELETE /api/alternativas/$AL
+  como_admin req 204 DELETE /api/questoes/$Q1
+  como_admin req 204 DELETE /api/questoes/$Q2
+  como_admin req 204 DELETE /api/questoes/$Q3
+  como_admin req 204 DELETE /api/provas/$P
+  como_admin req 204 DELETE /api/topicos/$T
+  como_admin req 204 DELETE /api/disciplinas/$D
+  como_admin req 204 DELETE /api/areas/$A
   req 204 DELETE /api/usuarios/$U
 else
   echo; echo "(Dados mantidos no banco)"
