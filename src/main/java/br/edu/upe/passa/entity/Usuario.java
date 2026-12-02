@@ -1,5 +1,6 @@
 package br.edu.upe.passa.entity;
 
+import br.edu.upe.passa.entity.Enum.Perfil;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -52,4 +53,9 @@ public class Usuario {
     @NotBlank
     @Column(length = 20, nullable = false)
     private String serie;
+
+    @NotNull
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20, nullable = false, columnDefinition = "varchar(20) default 'ALUNO'")
+    private Perfil perfil = Perfil.ALUNO;
 }

@@ -1,5 +1,6 @@
 package br.edu.upe.passa.entity.dto;
 
+import br.edu.upe.passa.entity.Enum.Perfil;
 import br.edu.upe.passa.entity.Usuario;
 
 import java.time.LocalDate;
@@ -11,7 +12,8 @@ public record UsuarioResponseDTO(
         Boolean verificado,
         LocalDate dataNascimento,
         String escola,
-        String serie
+        String serie,
+        Perfil perfil
 ) {
     public static UsuarioResponseDTO fromEntity(Usuario usuario) {
         return new UsuarioResponseDTO(
@@ -21,7 +23,8 @@ public record UsuarioResponseDTO(
                 usuario.getVerificado(),
                 usuario.getDataNascimento(),
                 usuario.getEscola(),
-                usuario.getSerie()
+                usuario.getSerie(),
+                usuario.getPerfil()
         );
     }
 }
