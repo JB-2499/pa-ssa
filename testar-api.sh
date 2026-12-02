@@ -145,6 +145,34 @@ req 403 GET    /api/tentativas/$TE
 req 403 GET    /api/tentativas/usuario/$U
 req 403 PATCH  /api/tentativas/$TE/finalizar
 req 403 DELETE /api/tentativas/$TE
+echo "-- questões do simulado --"
+req 403 GET    /api/simulados/$SIM/questoes
+req 403 POST   /api/simulados/$SIM/questoes '{"questaoId":'$Q3',"ordem":5}'
+req 403 PUT    /api/simulados/$SIM/questoes/$Q2 '{"ordem":1}'
+req 403 DELETE /api/simulados/$SIM/questoes/$Q2
+echo "-- respostas --"
+req 403 GET    /api/respostas/$R
+req 403 GET    /api/respostas/usuario/$U
+req 403 GET    /api/respostas/tentativa/$TE
+req 403 POST   /api/respostas '{"usuarioId":'$U',"questaoId":'$Q3',"letraMarcada":"A"}'
+req 403 DELETE /api/respostas/$R
+echo "-- metas --"
+req 403 GET    /api/metas/$M
+req 403 GET    /api/metas/usuario/$U
+req 403 POST   /api/metas '{"usuarioId":'$U',"areaId":'$A',"taxaDesejada":70}'
+req 403 PUT    /api/metas/$M '{"usuarioId":'$U',"areaId":'$A',"taxaDesejada":10}'
+req 403 DELETE /api/metas/$M
+echo "-- atividades --"
+req 403 GET    /api/atividades/$AT
+req 403 GET    /api/atividades/usuario/$U
+req 403 POST   /api/atividades '{"usuarioId":'$U',"areaId":'$A',"tipo":"RESPOSTA"}'
+req 403 DELETE /api/atividades/$AT
+echo "-- tokens e provas salvas --"
+req 403 GET    /api/tokens/usuario/$U
+req 403 POST   /api/tokens '{"usuarioId":'$U',"tipo":"VERIFICACAO_EMAIL"}'
+req 403 GET    /api/provas-salvas/usuario/$U
+req 403 POST   /api/provas-salvas/$U/$P
+req 403 DELETE /api/provas-salvas/$U/$P
 [ "$LIMPAR" = "1" ] && req 204 DELETE /api/usuarios/$U2
 TOKEN="$TOKEN_A"
 
