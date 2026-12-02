@@ -20,6 +20,16 @@ import org.springframework.security.web.SecurityFilterChain;
 @RequiredArgsConstructor
 public class SecurityConfig {
 
+    /** Conteúdo da prova: todo logado lê, só ADMIN escreve. */
+    private static final String[] CONTEUDO = {
+            "/api/areas", "/api/areas/**",
+            "/api/disciplinas", "/api/disciplinas/**",
+            "/api/topicos", "/api/topicos/**",
+            "/api/provas", "/api/provas/**",
+            "/api/questoes", "/api/questoes/**",
+            "/api/alternativas", "/api/alternativas/**"
+    };
+
     private final JwtService jwtService;
     private final SecurityErrorHandler erroHandler;
 
@@ -32,6 +42,11 @@ public class SecurityConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(a -> a
                         .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/usuarios").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/usuarios").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, CONTEUDO).hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, CONTEUDO).hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PATCH, CONTEUDO).hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, CONTEUDO).hasRole("ADMIN")
                         .anyRequest().authenticated())
                 .exceptionHandling(e -> e
                         .authenticationEntryPoint(erroHandler)
@@ -46,10 +61,6 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
-    /**
-     * Existe só para o Boot não criar o usuário padrão "user" com senha
-     * aleatória no log. O login real é feito pelo AuthService.
-     */
     @Bean
     public UserDetailsService userDetailsService() {
         return username -> {

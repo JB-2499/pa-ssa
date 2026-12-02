@@ -1,5 +1,6 @@
 package br.edu.upe.passa.security;
 
+import br.edu.upe.passa.entity.Enum.Perfil;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
@@ -40,7 +41,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                         claims.get("email", String.class));
 
                 UsernamePasswordAuthenticationToken autenticacao = new UsernamePasswordAuthenticationToken(
-                        principal, null, List.of(new SimpleGrantedAuthority("ROLE_LOGADO")));
+                        principal, null,
+                        List.of(new SimpleGrantedAuthority("ROLE_" + lerPerfil(claims).name())));
                 autenticacao.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 SecurityContextHolder.getContext().setAuthentication(autenticacao);
             } catch (JwtException | IllegalArgumentException e) {
@@ -49,5 +51,17 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             }
         }
         chain.doFilter(request, response);
+    }
+
+    private Perfil lerPerfil(Claims claims) {
+        String valor = claims.get("perfil", String.class);
+        if (valor == null) {
+            return Perfil.ALUNO;
+        }
+        try {
+            return Perfil.valueOf(valor);
+        } catch (IllegalArgumentException e) {
+            return Perfil.ALUNO;
+        }
     }
 }

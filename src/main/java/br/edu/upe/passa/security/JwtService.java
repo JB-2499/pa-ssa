@@ -34,6 +34,7 @@ public class JwtService {
         return Jwts.builder()
                 .subject(String.valueOf(usuario.getId()))
                 .claim("email", usuario.getEmail())
+                .claim("perfil", usuario.getPerfil().name())
                 .issuedAt(Date.from(agora))
                 .expiration(Date.from(agora.plus(expiracaoMinutos, ChronoUnit.MINUTES)))
                 .signWith(chave)
