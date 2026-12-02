@@ -59,7 +59,7 @@ echo "== Usuário =="
 req 200 GET  /api/usuarios
 req 200 GET  /api/usuarios/$U
 req 200 PUT  /api/usuarios/$U '{"nomeUsuario":"aluno'$S'","email":"aluno'$S'@teste.com","senha":"654321","dataNascimento":"2008-05-10","escola":"Escola Nova","serie":"3ª Série"}'
-req 404 GET  /api/usuarios/999999
+req 403 GET  /api/usuarios/999999
 req 400 POST /api/usuarios '{"nomeUsuario":"","email":"invalido","senha":"","dataNascimento":"2999-01-01","escola":"","serie":""}'
 req 400 POST /api/usuarios '{"nomeUsuario":"x'$S'","email":"x'$S'@t.com","senha":"1","dataNascimento":"2008-05-10","escola":"E","serie":"4ª Série"}'
 
@@ -127,6 +127,26 @@ req 200 GET  /api/tokens/usuario/$U
 req 200 PATCH /api/tokens/validar/$COD
 req 201 POST /api/provas-salvas/$U/$P
 req 200 GET  /api/provas-salvas/usuario/$U
+
+echo "== Autorização: usuário B não mexe nos dados do usuário A =="
+req 201 POST /api/usuarios '{"nomeUsuario":"outro'$S'","email":"outro'$S'@teste.com","senha":"123456","dataNascimento":"2008-05-10","escola":"Escola B","serie":"3ª Série"}'; U2=$(id)
+TOKEN_A="$TOKEN"
+req 200 POST /api/auth/login '{"email":"outro'$S'@teste.com","senha":"123456"}'; TOKEN=$(tk)
+req 200 GET    /api/usuarios/$U2
+req 403 GET    /api/usuarios/$U
+req 403 PUT    /api/usuarios/$U '{"nomeUsuario":"aluno'$S'","email":"aluno'$S'@teste.com","senha":"654321","dataNascimento":"2008-05-10","escola":"Invadida","serie":"3ª Série"}'
+req 403 DELETE /api/usuarios/$U
+req 403 GET    /api/simulados/$SIM
+req 403 GET    /api/simulados/usuario/$U
+req 403 PUT    /api/simulados/$SIM '{"usuarioId":'$U2',"nome":"invadido"}'
+req 403 DELETE /api/simulados/$SIM
+req 403 POST   /api/simulados '{"usuarioId":'$U',"nome":"em nome de outro"}'
+req 403 GET    /api/tentativas/$TE
+req 403 GET    /api/tentativas/usuario/$U
+req 403 PATCH  /api/tentativas/$TE/finalizar
+req 403 DELETE /api/tentativas/$TE
+[ "$LIMPAR" = "1" ] && req 204 DELETE /api/usuarios/$U2
+TOKEN="$TOKEN_A"
 
 if [ "$LIMPAR" = "1" ]; then
   echo; echo "############ FASE 3: LIMPAR ############"
