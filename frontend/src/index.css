@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #4f1ae6;
+  --color-brand-dark: #3f12c4;
+  --color-brand-soft: #efeafe;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f6f9fc;
+  color: #1e293b;
+  font-family: var(--font-sans);
+}
