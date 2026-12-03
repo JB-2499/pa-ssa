@@ -1,0 +1,384 @@
+[
+  {
+    "ano": 2023,
+    "serie": "TERCEIRA_SERIE",
+    "dia": 2,
+    "tempo": 270,
+    "questoes": [
+      {
+        "numero": 1,
+        "area": "Ciências da Natureza e suas Tecnologias",
+        "disciplina": "Biologia",
+        "enunciado": "Observe a seguir as figuras de padrões clássicos de herança do DNA.\nDisponível em https://www.geneticanaescola.com/_files/ugd/b703be_c22ab01bd8c9420f82d0eabab53d7134.pdf\nAcesso em 22 jun 2022. (Adaptada)\nSobre esses padrões, analise as proposições e assinale a CORRETA.",
+        "alternativas": [
+          "Na herança dos cromossomos autossômicos, na figura A, os cromossomos dos genitores são transmitidos para os filhos aleatoriamente. Assim, na herança recessiva, a maioria dos afetados são homens, enquanto, na dominante, a maioria dos afetados são mulheres.",
+          "Na herança do cromossomo Y, na Figura B, um indivíduo do sexo masculino transmite seu cromossomo Y para as filhas, e os indivíduos do sexo feminino, que possuem dois, aleatoriamente os transmitem para filhos e filhas.",
+          "Na herança do cromossomo X, na figura C, os genes ligados ao X são transmitidos ao longo das gerações pelos homens e para seus filhos. Um exemplo clássico é a característica pelo nas orelhas, apresentada apenas no sexo masculino.",
+          "No caso da herança do DNA mitocondrial, na figura D, a transmissão é materna. As mulheres transmitem o DNA mitocondrial para filhos e filhas, e, assim, ambos poderão transmitir seu DNA mitocondrial para a sua prole.",
+          "Na F2, figura E, o material genético é cerca de 50% idêntico à F1 e 25% à geração P. Assim, o genoma é formado pela contribuição dos antepassados, e o grau de compartilhamento de DNA com cada ascendente deve ser proporcional ao nível de parentesco."
+        ],
+        "correta": "E",
+        "imagem": "/provas-upe-lote-01/q01.png",
+        "revisada": true,
+        "origem": {
+          "caderno": "ssa-2023-f3-d2",
+          "pagina": 3,
+          "recorte_anterior": "p03-q01.webp"
+        },
+        "topico": "Padrões de herança genética"
+      },
+      {
+        "numero": 2,
+        "area": "Ciências da Natureza e suas Tecnologias",
+        "disciplina": "Biologia",
+        "enunciado": "O melanismo em mamíferos deriva principalmente da atividade de dois genes: MC1R (Melanocortin-1\nReceptor), cujo produto leva à produção de eumelanina (preto/marrom), e ASIP (Agouti Signaling Protein), que\ncodifica um peptídeo antagonista promotor da produção de feomelanina (pigmento claro). A combinação do efeito\ndesses dois locos faz com que o pelo cresça escuro com bandas subapicais amarelas. Analise a figura a seguir,\nque mostra a diversidade nucleotídica e os padrões de variabilidade presentes no gene ASIP, destacando as\nregiões codificadoras do éxon 2.\nDisponível em https://pbs.twimg.com/media/DvlRjdnXQAAWYb0.jpg Acesso em 22 jun de 2022.(Adaptada).\nCom base nas informações dadas no texto e na figura, analise as alternativas a seguir e assinale a CORRETA.",
+        "alternativas": [
+          "Quando os dois pares de alelos com segregação independente, a exemplo de MC1R e ASIP, interagem na determinação de um caráter, e os alelos de cada par apresentam uma relação de dominância incompleta entre si, fala-se em pleiotropia.",
+          "Se o MC1R ficar hiperativo durante o desenvolvimento do gato, ele pode nascer albino. Se o receptor MC1R for bloqueado pela ASIP, a ação leva à produção de um pigmento de cor escura. Se a ASIP for eliminada, o animal acaba ganhando a cor clara.",
+          "As informações para fabricar as proteínas como MCR1 e ASIP estão inscritas na molécula de DNA em uma linguagem codificada, denominada código genético. Nessa codificação, cada trinca de bases corresponde a um aminoácido no polipeptídeo codificado.",
+          "A mutação cromossômica provocou a alteração de todos os aminoácidos a partir da substituição de duas bases (C = citosina e A = adenina) na sequência de DNA e, portanto, também na sequência do RNAm de gatos melânicos, quando comparada aos gatos “normais”.",
+          "O termo íntron designa uma região transcrita e traduzida em aminoácidos; por sua vez, o termo éxon indica região transcrita, mas não traduzida. Assim, mutações como a do éxon 2 do gene MC1R, na maioria das vezes, não trazem grandes danos morfológicos."
+        ],
+        "correta": "C",
+        "imagem": "/provas-upe-lote-01/q02.png",
+        "revisada": true,
+        "origem": {
+          "caderno": "ssa-2023-f3-d2",
+          "pagina": 4,
+          "recorte_anterior": "p04-q02.webp"
+        },
+        "topico": "Expressão gênica e código genético"
+      },
+      {
+        "numero": 3,
+        "area": "Ciências da Natureza e suas Tecnologias",
+        "disciplina": "Biologia",
+        "enunciado": "Observe os quadrinhos a seguir.\nDisponível em: https://www.youtube.com/watch?v=22sdvQsSFPk&ab_channel=QUADRINHOSDATURMADAM%C3%94NICA\nAcesso em 22 jun de 2022.\nSobre o tema em destaque nos quadrinhos, assinale a alternativa CORRETA.",
+        "alternativas": [
+          "A molécula de DNA oriunda do vetor de clonagem associado ao novo trecho inserido, o gene da insulina humana, é denominada DNA recombinante, e ambas as moléculas, vetor e gene, são cortadas com as mesmas enzimas de restrição, por clivarem a mesma sequência específica.",
+          "As moléculas de DNA idênticas obtidas da multiplicação da célula bacteriana transformada constituem um clone molecular. Dessa forma, com o desenvolvimento da clonagem reprodutiva, os cientistas conseguiram produzir proteínas tipicamente humanas, a exemplo da insulina, em células eucariotas.",
+          "A insulina produzida por meio da clonagem do gene humano em vetores virais é idêntica à sintetizada pelo fígado humano, o que elimina o risco de alergias pelo diabético, que antes só contava com a insulina extraída de ratos, bois e porcos.",
+          "Com o advento da tecnologia do DNA recombinante, foi possível mapear o gene da insulina humana nos cromossomos e saber exatamente em qual cromossomo ele estava situado, contudo, para saber em qual lugar do cromossomo o gene se localizava, foi usada a terapia gênica.",
+          "Por meio do sequenciamento gênico, foi possível determinar qual era a sequência de bases púricas do gene da insulina, permitindo isolar o trecho de DNA a ser inserido no vetor de clonagem por enzimas de restrição responsáveis pela fragmentação do DNA denominadas ligases."
+        ],
+        "correta": "A",
+        "imagem": "/provas-upe-lote-01/q03.png",
+        "revisada": true,
+        "origem": {
+          "caderno": "ssa-2023-f3-d2",
+          "pagina": 5,
+          "recorte_anterior": "p05-q03.webp"
+        },
+        "topico": "DNA recombinante"
+      },
+      {
+        "numero": 4,
+        "area": "Ciências da Natureza e suas Tecnologias",
+        "disciplina": "Biologia",
+        "enunciado": "Leia o texto e observe a imagem a seguir.\nEm 1862, Charles Darwin estudou uma espécie de\norquídea cujo canal de seu néctar media cerca de 30\ncentímetros. Impressionado, ele teorizou a existência\nde uma mariposa capaz de se alimentar desse canal.\nEm 1867, Alfred Russel Wallace relacionou a\norquídea à alimentação de uma subespécie da\nmariposa-falcão, confirmando a ideia de Darwin.\nTanto a planta como a mariposa são naturais de\nMadagascar. Especialistas analisaram as diferenças\ngenéticas e físicas da mariposa, concluindo que a\nmariposa-falcão de Madagascar é uma espécie\nprópria, a qual agora passa a ser reconhecida como\nXanthopan praedicta, e não uma subespécie relacionada a outras variantes.\n\nAs mariposas-falcão se alimentam das orquídeas-de-madagascar, sugando o néctar de seu longo canal e contribuindo para a polinização da planta (Imagem: Encyclopaedia Britannica/Reprodução).\nDisponível em https://olhardigital.com.br/2021/10/05/ciencia-e-espaco/mariposa-teorizada-por-darwin-vira-sua-propria-especie/\nAcesso 22 jun de 2022. (Adaptado)\nO caso apresentado é um exemplo de seleção do tipo",
+        "alternativas": [
+          "artificial.",
+          "direcional.",
+          "disruptiva.",
+          "diversificadora.",
+          "estabilizadora."
+        ],
+        "correta": "B",
+        "imagem": "/provas-upe-lote-01/q04.png",
+        "revisada": true,
+        "origem": {
+          "caderno": "ssa-2023-f3-d2",
+          "pagina": 5,
+          "recorte_anterior": "p05-q04.webp"
+        },
+        "topico": "Seleção natural"
+      },
+      {
+        "numero": 5,
+        "area": "Ciências da Natureza e suas Tecnologias",
+        "disciplina": "Biologia",
+        "enunciado": "Leia o texto a seguir.\nO sol pode ser o grande vilão no dia a dia de portadores de Xeroderma pigmentoso (XP), doença genética de\nherança recessiva. Em pessoas normais, os genes são responsáveis por reparar o DNA, danificado pelos raios\nUV do sol ou até de lâmpadas comuns. Nos portadores de XP, há deficiência nas proteínas de reparo do DNA e,\ncom isso, aumento de lesões na pele e aumento do risco de câncer, chegando a mil vezes em relação à\npopulação geral. O legado genético ibérico em uma comunidade isolada, o povoado de Araras (GO), no Brasil\ncentral, é responsável pela alta frequência do gene POLH mutante nessa população. Em um caso, foi observado\nque 50% do cromossomo com o gene POLH de uma criança é igual ao de seu tio-avô, ambos com a doença.\nIsso ocorreu porque não houve recombinação. Ou seja, são três gerações de relações entre primos.\nDisponível em https://www.cnnbrasil.com.br/saude/brasil-tem-maior-incidencia-mundial-em-doenca-de-pele-que-impede-exposicao-solar/\nAcesso em 10 maio de 2022.(Adaptado)\nSobre a doença descrita no texto, assinale a alternativa CORRETA.",
+        "alternativas": [
+          "No afetado, uma cópia do gene mutado é suficiente para as enzimas de reparo reconhecerem o DNA alterado, ligar-se a ele, cortar e eliminar a sequência alterada, mas não para sintetizar um novo segmento, tendo por molde a cadeia complementar sem erros.",
+          "A adaptação ao ambiente faz com que certos alelos possam ter sua frequência subitamente aumentada, enquanto outros podem desaparecer, como no caso da deriva gênica ocorrida na população de Araras.",
+          "A alta incidência da doença no povoado se dá por conta dos casamentos consanguíneos e do isolamento geográfico da localidade. Assim, a doença fica restrita às famílias com a condição, e o gene não é passado para famílias livres do XP.",
+          "O XP é um exemplo do impacto das migrações humanas e eventos demográficos sobre a incidência de doenças genéticas, como efeito fundador e endogamia, ocorridos durante a colonização do Brasil.",
+          "A população em questão está em Equilíbrio de Hardy-Weinberg, pois nenhum fator evolutivo ocorreu, e as frequências para os alelos do gene POLH não sofrerão alteração ao longo das gerações."
+        ],
+        "correta": "D",
+        "imagem": null,
+        "revisada": true,
+        "origem": {
+          "caderno": "ssa-2023-f3-d2",
+          "pagina": 6,
+          "recorte_anterior": "p06-q05.webp"
+        },
+        "topico": "Genética de populações"
+      },
+      {
+        "numero": 7,
+        "area": "Ciências da Natureza e suas Tecnologias",
+        "disciplina": "Biologia",
+        "enunciado": "Um dos peixes mais lindos do mundo agora vive no litoral brasileiro. O Peixe-leão é uma espécie oriunda do\nOceano Índico-Pacífico, mas que foi introduzida no mar do Caribe e recentemente chegou à Ilha de Fernando de\nNoronha e ao litoral do Ceará. Estudos indicam que no Caribe sua abundância pode ser 12 vezes maior que a da\npopulação natural do Indo-Pacífico. É um voraz predador, podendo atingir 47 centímetros de comprimento e ser\ncapaz de devorar 20 peixes em meia hora ou até mesmo peixes quase do seu tamanho. Os cientistas agora\nquerem entender as razões do aumento da densidade populacional da espécie no Atlântico, mas, para isso,\nprecisam analisar seu índice de crescimento, comparando-o a outro predador nativo, a Garoupa, que compete\npelo mesmo recurso e na mesma área de ocorrência.\nFonte: Guia Estratégico para Pesquisa, Manejo e Atividade de Interpretação Ambiental sobre o Peixe-leão.\nInstituto Chico Mendes para Conservação da Natureza, 2022\nAcerca das características da população dos peixes citados, assinale a afirmativa CORRETA.",
+        "alternativas": [
+          "Peixe-leão tem índice de crescimento superior a 1, com taxa de mortalidade superior à taxa de natalidade, enquanto Garoupa tem índice de crescimento populacional inferior a 1, com taxa de mortalidade superior à taxa de natalidade.",
+          "Peixe-leão tem índice de crescimento próximo de 0, com taxa de mortalidade igual à taxa de emigração, o mesmo acontecendo com Garoupa.",
+          "Peixe-leão tem índice de crescimento superior a 1, com taxa de mortalidade inferior à taxa de natalidade, enquanto Garoupa tem índice de crescimento populacional inferior a 1, com taxa de mortalidade superior à taxa de natalidade.",
+          "Peixe-leão tem índice de crescimento inferior a 1, com taxa de mortalidade superior à taxa de natalidade, enquanto Garoupa tem índice de crescimento populacional superior a 1, com taxa de mortalidade superior à taxa de natalidade.",
+          "Peixe-leão tem índice de crescimento inferior a 1, com baixa taxa de mortalidade, alta taxa de natalidade e aumento da taxa de emigração, enquanto Garoupa tem crescimento populacional superior a 1, com taxa de mortalidade inferior à taxa de natalidade."
+        ],
+        "correta": "C",
+        "imagem": "/provas-upe-lote-01/q07.png",
+        "revisada": true,
+        "origem": {
+          "caderno": "ssa-2023-f3-d2",
+          "pagina": 7,
+          "recorte_anterior": "p07-q07.webp"
+        },
+        "topico": "Dinâmica de populações"
+      },
+      {
+        "numero": 9,
+        "area": "Ciências da Natureza e suas Tecnologias",
+        "disciplina": "Biologia",
+        "enunciado": "A microvida e bioestrutura do solo, com mobilização\ne reposição de nutrientes na terra, é fundamental nos\nprocessos biológicos, físicos e químicos no sistema\nsolo-planta de cada bioma. Este infográfico, produzido\npela jornalista Patrícia Kalil e pelo designer Tom\nBoiarczuk, a partir do relatório “O Futuro Climático da\nAmazônia”, de autoria do cientista Antonio Nobre,\nrevela a vida no solo, com diversas relações\ninterespecíficas e o papel de cada organismo.\nFonte: Árvore, Ser Tecnológico disponível em https://www.facebook.com/arvoresertecnologico/about/?ref=page_internal\nAcesso em: 02/07/2022.\nAssinale a alternativa que descreve CORRETAMENTE o esquema representado no infográfico.",
+        "alternativas": [
+          "Bactérias e protozoários realizam competição interespecífica pela matéria orgânica proveniente das folhas. Fungos do solo têm relação de herbivorismo, sendo importante organismo na transferência de energia para os demais níveis tróficos.",
+          "Fungos podem parasitar raízes, formando as chamadas micorrizas, na região da rizosfera, criando nódulos que permitem a fixação da amônia pelas plantas. Minhocas decompõem a matéria orgânica, permitindo o arejamento do solo, e são controladas por protozoários e bactérias presentes no solo.",
+          "Fungos têm relação de amensalismo com bactérias liberando substâncias antibióticas, diminuindo a densidade populacional destas, por competição pela matéria orgânica. Nódulos são formados nas raízes de leguminosas por protozoários e bactérias, numa relação de comensalismo, facilitando a fixação de fósforo e nitrogênio amoniacal no solo.",
+          "Bactérias, fungos ou outros micro-organismos são responsáveis pela formação de micorrizas nas raízes das plantas, abrindo um canal de absorção de nitrogênio gasoso, numa interação conhecida como protocooperação. Minhocas decompõem a matéria orgânica impulsionando a cadeia detritívora e ajudando na fertilização do solo.",
+          "Bactérias relacionam-se mutualisticamente com plantas leguminosas e fixam nitrogênio gasoso, podendo formar nódulos nos tecidos das raízes. Os fungos têm também relações simbióticas mutualísticas, as micorrizas, nutrindo-se de substâncias produzidas pelo vegetal e, em contrapartida, facilitam a absorção de minerais do solo pela planta."
+        ],
+        "correta": "E",
+        "imagem": "/provas-upe-lote-01/q09.png",
+        "revisada": true,
+        "origem": {
+          "caderno": "ssa-2023-f3-d2",
+          "pagina": 9,
+          "recorte_anterior": "p09-q09.webp"
+        },
+        "topico": "Relações ecológicas"
+      },
+      {
+        "numero": 10,
+        "area": "Ciências da Natureza e suas Tecnologias",
+        "disciplina": "Biologia",
+        "enunciado": "A conectividade é uma propriedade de paisagens que apresentam um mosaico de ambientes que diferem\nquanto às características bióticas e abióticas, influenciando fortemente a abundância e a distribuição da\nbiodiversidade e sendo chave para entender as interações entre organismos e os processos ecológicos\nresultantes de tais interações.\nAssinale a alternativa que expressa essa propriedade CORRETAMENTE.",
+        "alternativas": [
+          "A cadeia alimentar e os níveis tróficos.",
+          "As ações antrópicas e a restauração.",
+          "Os biomas e as latitudes geográficas.",
+          "O fluxo de energia e a matéria.",
+          "O ciclo da água e o do carbono."
+        ],
+        "correta": "D",
+        "imagem": null,
+        "revisada": true,
+        "origem": {
+          "caderno": "ssa-2023-f3-d2",
+          "pagina": 9,
+          "recorte_anterior": "p09-q10.webp"
+        },
+        "topico": "Ecologia de paisagens"
+      },
+      {
+        "numero": 12,
+        "area": "Ciências da Natureza e suas Tecnologias",
+        "disciplina": "Química",
+        "enunciado": "No processo de galvanização eletrolítica, utiliza-se uma solução aquosa contendo excesso de íon zinco (Zn2+),\na qual é submetida à passagem de corrente elétrica por um tempo definido, de forma a eletrodepositar o metal\nzinco. Considere que, para galvanizar uma chapa metálica, um operador utilizou uma intensidade de corrente igual\na 50 A por 2h8min40seg.\nDados: Massa molar (Zn) = 65,5 g/mol; constante de Faraday = 96500 C/mol de e–\nAssinale a alternativa que apresenta a massa de zinco eletrodepositada no processo descrito.",
+        "alternativas": [
+          "110 g",
+          "131 g",
+          "193 g",
+          "224 g",
+          "265 g"
+        ],
+        "correta": "B",
+        "imagem": null,
+        "revisada": true,
+        "origem": {
+          "caderno": "ssa-2023-f3-d2",
+          "pagina": 10,
+          "recorte_anterior": "p10-q12.webp"
+        },
+        "topico": "Eletrólise"
+      },
+      {
+        "numero": 20,
+        "area": "Ciências da Natureza e suas Tecnologias",
+        "disciplina": "Química",
+        "enunciado": "O reagente de Fehling, também chamado de teste de Fehling, é uma solução de íons Cu2+ que é usada na\nidentificação de substâncias. Para tal, deve-se aquecer a amostra a ser analisada com o reagente de Fehling.\nUma solução contendo glicose, neste processo, gera um precipitado na cor vermelha, no entanto nada acontece\npara uma solução de frutose. Tal situação ocorre devido a um grupo funcional presente na glicose e ausente na\nfrutose.\nAssinale a alternativa que apresenta o grupo funcional mencionado.",
+        "alternativas": [
+          "Hidroxila.",
+          "Carboxila em carbono primário.",
+          "Carbonila em carbono primário.",
+          "Carboxila em carbono secundário.",
+          "Carbonila em carbono secundário."
+        ],
+        "correta": "C",
+        "imagem": null,
+        "revisada": true,
+        "origem": {
+          "caderno": "ssa-2023-f3-d2",
+          "pagina": 13,
+          "recorte_anterior": "p13-q20.webp"
+        },
+        "topico": "Funções orgânicas"
+      },
+      {
+        "numero": 23,
+        "area": "Ciências da Natureza e suas Tecnologias",
+        "disciplina": "Física",
+        "enunciado": "Duas fontes sonoras, alinhadas e sincronizadas, produzem ondas de mesma frequência, comprimento de onda\ne amplitude, contudo estão com uma diferença de fase δ entre elas. As fontes foram instaladas em locais\ndiferentes, mas posicionadas equidistantes de um ponto em comum em que as ondas produzem interferências\ncompletamente destrutivas nesse ponto. Que se pode afirmar acerca da fase δ?",
+        "alternativas": [
+          "δ = 0º.",
+          "δ = 90º",
+          "δ = 180º",
+          "δ = 270º.",
+          "δ = 360º."
+        ],
+        "correta": "C",
+        "imagem": null,
+        "revisada": true,
+        "origem": {
+          "caderno": "ssa-2023-f3-d2",
+          "pagina": 14,
+          "recorte_anterior": "p14-q23.webp"
+        },
+        "topico": "Interferência de ondas"
+      },
+      {
+        "numero": 24,
+        "area": "Ciências da Natureza e suas Tecnologias",
+        "disciplina": "Física",
+        "enunciado": "Em um dia de chuva e sol, formaram-se poças d’água no chão, onde havia uma pequena mancha de óleo\ndeixada por um carro que ali estava estacionado. Ao se aproximar da poça, um observador percebe que a luz\nsolar, ao interagir com o óleo, reflete cores diferentes. A que está ligado esse fenômeno de espectro colorido?",
+        "alternativas": [
+          "Polarização da luz.",
+          "Interferência da luz.",
+          "Dispersão cromática da luz.",
+          "Indução magnética da luz.",
+          "Difração da luz."
+        ],
+        "correta": "B",
+        "imagem": null,
+        "revisada": true,
+        "origem": {
+          "caderno": "ssa-2023-f3-d2",
+          "pagina": 14,
+          "recorte_anterior": "p14-q24.webp"
+        },
+        "topico": "Óptica ondulatória"
+      },
+      {
+        "numero": 31,
+        "area": "Ciências Humanas e Sociais Aplicadas",
+        "disciplina": "História",
+        "enunciado": "Leia o trecho a seguir.\nEm junho de 1917, uma greve de enormes proporções, envolvendo cerca de 100 mil trabalhadores, homens,\nmulheres e crianças, paralisou São Paulo e, com a violência policial e o agravamento contínuo da situação dos\noperários, transformou-se a cidade em palco de uma verdadeira revolta urbana.\nTOLEDO, Edilene. Um ano extraordinário: greves, revoltas e circulação de ideias no Brasil de 1917. Estudos Históricos. Rio de Janeiro,\nvol. 30, no 61, p. 497-518, maio-agosto 2017, p. 499.\nUma das causas sociopolíticas do movimento descrito no texto foi a/o",
+        "alternativas": [
+          "ampliação da mão de obra feminina.",
+          "redução da produção de itens automotivos.",
+          "crescimento da demanda de exportação para a URSS.",
+          "desestabilização da economia causada pela guerra.",
+          "desenvolvimento de políticas de saúde para os operários."
+        ],
+        "correta": "D",
+        "imagem": null,
+        "revisada": true,
+        "origem": {
+          "caderno": "ssa-2023-f3-d2",
+          "pagina": 16,
+          "recorte_anterior": "p16-q31.webp"
+        },
+        "topico": "Movimento operário e Primeira Guerra Mundial"
+      },
+      {
+        "numero": 35,
+        "area": "Ciências Humanas e Sociais Aplicadas",
+        "disciplina": "História",
+        "enunciado": "Leia o trecho que segue.\nO termo genocídio não existia antes de 1944; ele foi criado como um conceito específico para designar crimes que\ntêm como objetivo a eliminação da existência física de grupos nacionais, étnicos, raciais e/ou religiosos.\nDisponível em: O que é genocídio. In: https://encyclopedia.ushmm.org/content/pt-br/article/what-is-genocide Acesso em: 26/05/2022.\nO contraste entre essa definição e a de “Direitos Humanos” definida pela ONU, em 1948, se dá porque esta última",
+        "alternativas": [
+          "diz respeito a direitos individuais.",
+          "remete-se aos Estados Nacionais reconhecidos.",
+          "foi criada para pôr fim ao imperialismo.",
+          "preconiza o retorno à memória das guerras coloniais.",
+          "dedica-se de forma unilateral à questão judaica."
+        ],
+        "correta": "A",
+        "imagem": null,
+        "revisada": true,
+        "origem": {
+          "caderno": "ssa-2023-f3-d2",
+          "pagina": 17,
+          "recorte_anterior": "p17-q35.webp"
+        },
+        "topico": "Direitos humanos"
+      },
+      {
+        "numero": 36,
+        "area": "Ciências Humanas e Sociais Aplicadas",
+        "disciplina": "História",
+        "enunciado": "Analise o texto a seguir.\nCarlos Gardel foi o principal artista do tango na rádio, na indústria fonográfica e no cinema argentino e realizou\ntambém uma carreira internacional de grande sucesso atuando como mediador na construção de um imaginário\nacerca da nação argentina e da região platina em vários países. O sucesso do tango na Europa desde o início do\nséculo XX e o próprio sucesso nacional e internacional de Gardel nos ajudam a compreender essa manifestação\ncultural.\nKERBER, A. Nacionalismo e disputa pelo patrimônio cultural. Topoi (Rio J.), Rio de Janeiro, v. 21, n. 45, p. 842-861, set./dez. 2020 | Disponível\nem: www.revistatopoi.org Acesso em: 26/05/2022.\nA expressão da cultura portenha destacada no texto foi utilizada como um(a)",
+        "alternativas": [
+          "crítica ao nacionalismo pós-independência.",
+          "destaque das raízes indígenas da Argentina.",
+          "exaltação da influência negra em Buenos Aires.",
+          "valorização do sentimento de integração nacional.",
+          "forma de representar um país branco e ligado à Europa."
+        ],
+        "correta": "E",
+        "imagem": null,
+        "revisada": true,
+        "origem": {
+          "caderno": "ssa-2023-f3-d2",
+          "pagina": 17,
+          "recorte_anterior": "p17-q36.webp"
+        },
+        "topico": "Nacionalismo e cultura"
+      },
+      {
+        "numero": 40,
+        "area": "Ciências Humanas e Sociais Aplicadas",
+        "disciplina": "História",
+        "enunciado": "Leia o trecho a seguir, para responder ao que se pede.\nJoaquim Francisco de Freitas Cavalcanti  nasceu em Recife no dia 14 de abril de 1948. No início de\n1990, desincompatibilizou-se do cargo de prefeito para concorrer ao governo pernambucano no pleito\nde outubro de 1990, na legenda do PFL, contando com o apoio explícito do presidente Collor.\nDisponível em: http://fgv.br/cpdoc/acervo/dicionarios/verbete-biografico/joaquim-francisco-de-freitas-cavalcanti-1 Acesso em: 26/05/2022.\nUm dos eventos políticos mais marcantes do seu mandato foi a/o",
+        "alternativas": [
+          "combate ao liberalismo.",
+          "repressão aos comunistas.",
+          "pactuação pela anistia aos militares.",
+          "entrega de cargos a ex-militantes de esquerda.",
+          "implementação da reforma política e administrativa."
+        ],
+        "correta": "D",
+        "imagem": null,
+        "revisada": true,
+        "origem": {
+          "caderno": "ssa-2023-f3-d2",
+          "pagina": 19,
+          "recorte_anterior": "p19-q40.webp"
+        },
+        "topico": "História política de Pernambuco"
+      },
+      {
+        "numero": 41,
+        "area": "Ciências Humanas e Sociais Aplicadas",
+        "disciplina": "Geografia",
+        "enunciado": "Analise os textos.\nEducação abre caminho no Metaverso\nMas, afinal, o que é o Metaverso? Se trata de “um ambiente imersivo em que as pessoas vestem um\n‘avatar’, um personagem, e podem interagir com esse ambiente e com as atividades que estão\nacontecendo ali. Esse é um conceito muito comum no universo dos games e vem sendo trazido para a\nEducação”.\nDisponível em: https://www.terra.com.br/noticias/tecnologia/o-metaverso-ja-e-uma-realidade-na-educacao-brasileira, (adaptado)\nAcesso em: 10/08/2022\nO metaverso utiliza as tecnologias de realidade virtual e aumentada para proporcionar a imersão do\nusuário. Empresas trabalham para fabricar óculos mais leves e acessíveis. E estudam também\npossibilidades mais extremas, como um implante no cérebro – o que eliminaria a necessidade de outros\nequipamentos.\nDisponível em: https://epocanegocios.globo.com/Tudo-sobre/noticia/2022/04/o-que-e-metaverso-entenda-origem-do-termo-e-saiba-\ncomo-entrar-nesse-universo-virtual.html (adaptado) Acesso em: 10/08/2022\nEles retratam uma inovação ocorrida em consequência dos avanços de determinado período produtivo da história.\nAssinale, então, a alternativa que apresenta CORRETAMENTE a caracterização do período produtivo em\nquestão.",
+        "alternativas": [
+          "Toyotismo, em que as sedes das multinacionais se encontram nas cidades globais, com alta capacidade de produção em série.",
+          "Pós-toyotismo, em que as telecomunicações se desenvolveram como resposta direta da produção taylorista.",
+          "Taylorismo, em que o ideal Just in time possibilitou o reordenamento espacial das indústrias e a busca pela ampliação tecnológica.",
+          "Fordismo, em que a produção flexível e a tecnologia trouxeram um novo tipo de unidade fabril, a indústria de ponta.",
+          "Pós-fordismo, em que as multinacionais formam redes pelos territórios do globo para atender a mercados específicos."
+        ],
+        "correta": "E",
+        "imagem": null,
+        "revisada": true,
+        "origem": {
+          "caderno": "ssa-2023-f3-d2",
+          "pagina": 20,
+          "recorte_anterior": "p20-q41.webp"
+        },
+        "topico": "Modelos de produção industrial"
+      }
+    ]
+  }
+]
