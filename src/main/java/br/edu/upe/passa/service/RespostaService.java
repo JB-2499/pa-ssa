@@ -10,6 +10,8 @@ public interface RespostaService {
 
     Resposta buscarPorId(Integer id);
 
+    Resposta buscarPorIdDoUsuario(Integer id);
+
     List<Resposta> listarPorUsuario(Integer usuarioId);
 
     List<Resposta> listarPorTentativa(Integer tentativaId);
