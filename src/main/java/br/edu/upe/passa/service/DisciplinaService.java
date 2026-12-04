@@ -1,6 +1,8 @@
 package br.edu.upe.passa.service;
 
 import br.edu.upe.passa.entity.Disciplina;
+import br.edu.upe.passa.entity.dto.DisciplinaRequestDTO;
+
 import java.util.List;
 
 public interface DisciplinaService {
@@ -9,9 +11,9 @@ public interface DisciplinaService {
 
     Disciplina buscarPorId(Integer id);
 
-    Disciplina salvar(Disciplina disciplina);
+    Disciplina salvar(DisciplinaRequestDTO dto);
 
-    Disciplina atualizar(Integer id, Disciplina disciplina);
+    Disciplina atualizar(Integer id, DisciplinaRequestDTO dto);
 
     void excluir(Integer id);
 }

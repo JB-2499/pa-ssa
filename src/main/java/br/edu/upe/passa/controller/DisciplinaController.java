@@ -1,7 +1,5 @@
 package br.edu.upe.passa.controller;
 
-import br.edu.upe.passa.entity.Area;
-import br.edu.upe.passa.entity.Disciplina;
 import br.edu.upe.passa.entity.dto.DisciplinaRequestDTO;
 import br.edu.upe.passa.entity.dto.DisciplinaResponseDTO;
 import br.edu.upe.passa.service.DisciplinaService;
@@ -25,6 +23,7 @@ public class DisciplinaController {
         List<DisciplinaResponseDTO> disciplinas = disciplinaService.listarTodas().stream()
                 .map(DisciplinaResponseDTO::fromEntity)
                 .toList();
+
         return ResponseEntity.ok(disciplinas);
     }
 
@@ -36,10 +35,11 @@ public class DisciplinaController {
     }
 
     @PostMapping
-    public ResponseEntity<DisciplinaResponseDTO> salvar(@Valid @RequestBody DisciplinaRequestDTO dto) {
-        Disciplina salva = disciplinaService.salvar(toEntity(dto));
+    public ResponseEntity<DisciplinaResponseDTO> salvar(
+            @Valid @RequestBody DisciplinaRequestDTO dto) {
+
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(DisciplinaResponseDTO.fromEntity(salva));
+                .body(DisciplinaResponseDTO.fromEntity(disciplinaService.salvar(dto)));
     }
 
     @PutMapping("/{id}")
@@ -47,23 +47,14 @@ public class DisciplinaController {
             @PathVariable Integer id,
             @Valid @RequestBody DisciplinaRequestDTO dto) {
 
-        Disciplina atualizada = disciplinaService.atualizar(id, toEntity(dto));
-        return ResponseEntity.ok(DisciplinaResponseDTO.fromEntity(atualizada));
+        return ResponseEntity.ok(
+                DisciplinaResponseDTO.fromEntity(disciplinaService.atualizar(id, dto))
+        );
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> excluir(@PathVariable Integer id) {
         disciplinaService.excluir(id);
         return ResponseEntity.noContent().build();
-    }
-
-    private Disciplina toEntity(DisciplinaRequestDTO dto) {
-        Area area = new Area();
-        area.setId(dto.areaId());
-
-        Disciplina disciplina = new Disciplina();
-        disciplina.setNome(dto.nome());
-        disciplina.setArea(area);
-        return disciplina;
     }
 }
