@@ -1,7 +1,6 @@
 package br.edu.upe.passa.controller;
 
 import br.edu.upe.passa.entity.dto.ProvaSalvaResponseDTO;
-import br.edu.upe.passa.security.AutorizacaoService;
 import br.edu.upe.passa.service.ProvaSalvaService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -16,14 +15,12 @@ import java.util.List;
 public class ProvaSalvaController {
 
     private final ProvaSalvaService provaSalvaService;
-    private final AutorizacaoService autorizacao;
 
     @PostMapping("/{idUsuario}/{idProva}")
     public ResponseEntity<ProvaSalvaResponseDTO> salvar(
             @PathVariable Integer idUsuario,
             @PathVariable Integer idProva) {
 
-        autorizacao.exigirDono(idUsuario);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ProvaSalvaResponseDTO.fromEntity(
                         provaSalvaService.salvar(idUsuario, idProva)
@@ -34,10 +31,11 @@ public class ProvaSalvaController {
     public ResponseEntity<List<ProvaSalvaResponseDTO>> listarPorUsuario(
             @PathVariable Integer idUsuario) {
 
-        autorizacao.exigirDono(idUsuario);
-        List<ProvaSalvaResponseDTO> provasSalvas = provaSalvaService.listarPorUsuario(idUsuario).stream()
-                .map(ProvaSalvaResponseDTO::fromEntity)
-                .toList();
+        List<ProvaSalvaResponseDTO> provasSalvas =
+                provaSalvaService.listarPorUsuario(idUsuario).stream()
+                        .map(ProvaSalvaResponseDTO::fromEntity)
+                        .toList();
+
         return ResponseEntity.ok(provasSalvas);
     }
 
@@ -46,8 +44,8 @@ public class ProvaSalvaController {
             @PathVariable Integer idUsuario,
             @PathVariable Integer idProva) {
 
-        autorizacao.exigirDono(idUsuario);
         provaSalvaService.remover(idUsuario, idProva);
+
         return ResponseEntity.noContent().build();
     }
 }
