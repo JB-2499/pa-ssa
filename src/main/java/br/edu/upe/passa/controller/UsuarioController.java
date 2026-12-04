@@ -25,15 +25,7 @@ public class UsuarioController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public UsuarioResponseDTO criar(@Valid @RequestBody UsuarioRequestDTO dto) {
-        Usuario usuario = new Usuario();
-        usuario.setNomeUsuario(dto.nomeUsuario());
-        usuario.setEmail(dto.email());
-        usuario.setSenhaHash(passwordEncoder.encode(dto.senha()));
-        usuario.setDataNascimento(dto.dataNascimento());
-        usuario.setEscola(dto.escola());
-        usuario.setSerie(dto.serie());
-
-        Usuario salvo = usuarioService.criar(usuario);
+        Usuario salvo = usuarioService.criar(dto);
         return UsuarioResponseDTO.fromEntity(salvo);
     }
 

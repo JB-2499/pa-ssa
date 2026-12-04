@@ -1,10 +1,12 @@
 package br.edu.upe.passa.service.impl;
 
 import br.edu.upe.passa.entity.Usuario;
+import br.edu.upe.passa.entity.dto.UsuarioRequestDTO;
 import br.edu.upe.passa.repository.UsuarioRepository;
 import br.edu.upe.passa.service.UsuarioService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -20,18 +22,36 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
 
+    private final PasswordEncoder passwordEncoder;
+
     @Override
     @Transactional
-    public Usuario criar(Usuario usuario) {
-        validarSerie(usuario.getSerie());
+    public Usuario criar(UsuarioRequestDTO dto) {
 
-        if (usuarioRepository.existsByEmail(usuario.getEmail())) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Já existe um usuário cadastrado com este email");
-        }
-        if (usuarioRepository.existsByNomeUsuario(usuario.getNomeUsuario())) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Este nome de usuário já está em uso");
+        validarSerie(dto.serie());
+
+        if (usuarioRepository.existsByEmail(dto.email())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Já existe um usuário cadastrado com este email"
+            );
         }
 
+        if (usuarioRepository.existsByNomeUsuario(dto.nomeUsuario())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Este nome de usuário já está em uso"
+            );
+        }
+
+        Usuario usuario = new Usuario();
+
+        usuario.setNomeUsuario(dto.nomeUsuario());
+        usuario.setEmail(dto.email());
+        usuario.setSenhaHash(passwordEncoder.encode(dto.senha()));
+        usuario.setDataNascimento(dto.dataNascimento());
+        usuario.setEscola(dto.escola());
+        usuario.setSerie(dto.serie());
         usuario.setVerificado(false);
 
         return usuarioRepository.save(usuario);
