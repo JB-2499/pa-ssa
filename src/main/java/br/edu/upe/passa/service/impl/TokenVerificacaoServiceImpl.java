@@ -4,6 +4,7 @@ import br.edu.upe.passa.entity.TokenVerificacao;
 import br.edu.upe.passa.entity.Usuario;
 import br.edu.upe.passa.repository.TokenVerificacaoRepository;
 import br.edu.upe.passa.repository.UsuarioRepository;
+import br.edu.upe.passa.security.AutorizacaoService;
 import br.edu.upe.passa.service.TokenVerificacaoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -19,7 +20,6 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class TokenVerificacaoServiceImpl implements TokenVerificacaoService {
 
-    // TODO: substituir pelos valores reais do CHECK definido no DER
     private static final List<String> TIPOS_VALIDOS =
             List.of("VERIFICACAO_EMAIL", "RESET_SENHA", "TROCA_EMAIL");
 
@@ -27,17 +27,22 @@ public class TokenVerificacaoServiceImpl implements TokenVerificacaoService {
 
     private final TokenVerificacaoRepository tokenVerificacaoRepository;
     private final UsuarioRepository usuarioRepository;
+    private final AutorizacaoService autorizacao;
 
     @Override
     @Transactional
     public TokenVerificacao gerar(Integer usuarioId, String tipo, String emailNovo) {
+
+        autorizacao.exigirDono(usuarioId);
+
         if (!TIPOS_VALIDOS.contains(tipo)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                     "Tipo de token inválido. Valores aceitos: " + TIPOS_VALIDOS);
         }
 
         Usuario usuario = usuarioRepository.findById(usuarioId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuário não encontrado"));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Usuário não encontrado"));
 
         TokenVerificacao token = new TokenVerificacao();
         token.setUsuario(usuario);
@@ -53,14 +58,17 @@ public class TokenVerificacaoServiceImpl implements TokenVerificacaoService {
     @Transactional
     public TokenVerificacao validar(String codigo) {
         TokenVerificacao token = tokenVerificacaoRepository.findByCodigo(codigo)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Token não encontrado"));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Token não encontrado"));
 
         if (token.getUsadoEm() != null) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Este token já foi utilizado");
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "Este token já foi utilizado");
         }
 
         if (token.getExpiraEm().isBefore(LocalDateTime.now())) {
-            throw new ResponseStatusException(HttpStatus.GONE, "Este token expirou");
+            throw new ResponseStatusException(
+                    HttpStatus.GONE, "Este token expirou");
         }
 
         token.setUsadoEm(LocalDateTime.now());
@@ -70,9 +78,14 @@ public class TokenVerificacaoServiceImpl implements TokenVerificacaoService {
     @Override
     @Transactional(readOnly = true)
     public List<TokenVerificacao> listarPorUsuario(Integer usuarioId) {
+
+        autorizacao.exigirDono(usuarioId);
+
         if (!usuarioRepository.existsById(usuarioId)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuário não encontrado");
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Usuário não encontrado");
         }
+
         return tokenVerificacaoRepository.findByUsuarioId(usuarioId);
     }
 }
