@@ -1,15 +1,13 @@
 package br.edu.upe.passa.service.impl;
 
-
 import br.edu.upe.passa.entity.Prova;
+import br.edu.upe.passa.entity.dto.ProvaRequestDTO;
 import br.edu.upe.passa.repository.ProvaRepository;
-
 import br.edu.upe.passa.service.ProvaService;
 import lombok.RequiredArgsConstructor;
-
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -38,14 +36,19 @@ public class ProvaServiceImpl implements ProvaService {
 
     @Override
     @Transactional
-    public Prova salvar(Prova prova) {
+    public Prova salvar(ProvaRequestDTO dto) {
 
-        if (prova.getAno() == null || prova.getSerie() == null) {
+        if (dto.ano() == null || dto.serie() == null) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
                     "Informe o ano e a série da prova"
             );
         }
+
+        Prova prova = new Prova();
+        prova.setAno(dto.ano());
+        prova.setSerie(dto.serie());
+        prova.setTempoMinutos(dto.tempoMinutos());
 
         return provaRepository.save(prova);
     }
