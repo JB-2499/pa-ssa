@@ -208,6 +208,131 @@ O Vite disponibilizará a aplicação em:
 `http://localhost:5173`
 
 Acesse esse endereço no navegador para utilizar o Passa.
-<br><br>
 
 > **Observação:** na primeira inicialização, o Hibernate cria ou atualiza a estrutura das tabelas do banco. Para carregar dados de questões, o repositório também disponibiliza o script `banco-ssa/importar-lote-01.sql`, que pode ser executado no PostgreSQL para importar um lote inicial de questões.
+<br><br>
+
+## ✨ Funcionalidades
+
+### 📚 Banco de questões
+
+- Questões de edições anteriores do SSA.
+- Organização por ano, série, área de conhecimento, disciplina e tópico.
+- Filtros para localizar questões respondidas, não respondidas, acertadas ou erradas.
+- Resolução interativa com seleção de alternativas.
+- Feedback imediato, indicando se a resposta está correta e apresentando o gabarito.
+
+### 📝 Simulados personalizados
+
+- Criação de simulados com seleção de ano, série, área de conhecimento e disciplina.
+- Escolha entre quantidade padrão de questões ou quantidade personalizada.
+- Seleção aleatória de questões conforme os filtros definidos.
+- Configuração de tempo padrão do SSA (4 horas), tempo personalizado ou sem limite.
+- Possibilidade de nomear e gerenciar simulados criados.
+
+### 📋 Provas anteriores
+
+- Acesso às provas anteriores cadastradas na plataforma.
+- Identificação por ano, série, quantidade de questões e tempo disponível.
+- Possibilidade de salvar provas para acessá-las posteriormente.
+- Continuação de provas interrompidas.
+- Consulta aos resultados de provas já realizadas.
+
+### ⏱️ Execução e correção
+
+- Resolução de simulados e provas em ambiente próprio.
+- Cronômetro durante as tentativas com limite de tempo.
+- Salvamento das respostas durante a execução.
+- Finalização automática quando o tempo se esgota.
+- Apresentação do resultado com quantidade de acertos, erros ou questões em branco.
+- Consulta ao gabarito de cada questão após a conclusão.
+
+### 📊 Acompanhamento de desempenho
+
+- Painel com total de questões respondidas, acertos, erros e taxa de aproveitamento.
+- Gráficos de desempenho por área de conhecimento.
+- Análise de resultados por disciplina e tópico.
+- Histórico de evolução semanal nas últimas oito semanas.
+- Identificação de pontos fortes e conteúdos que precisam de maior atenção.
+- Histórico de atividades recentes na página inicial.
+
+### 👤 Conta e perfil
+
+- Cadastro e autenticação de estudantes.
+- Acesso protegido às funcionalidades da plataforma.
+- Visualização e edição de dados pessoais, escola e série.
+- Alteração de senha.
+- Exclusão de conta e respectivos dados.
+
+> **Em desenvolvimento:** a interface de recuperação de senha já existe, mas a integração com o servidor ainda não está disponível.
+<br><br>
+
+## 🗂️ Estrutura do projeto
+
+O Passa está organizado em três partes principais: **frontend**, **backend** e **banco de dados**. Essa separação facilita a manutenção, o desenvolvimento e a evolução da aplicação.
+
+```text
+pa-ssa/
+│
+├── banco-ssa/                  # Scripts e arquivos relacionados ao banco de dados
+│   ├── importar-lote-01.sql    # Script SQL de importação de questões
+│   ├── lote-01.json            # Dados do primeiro lote de questões
+│   └── questoes-para-revisao.json
+│
+├── frontend/                   # Aplicação web (React + TypeScript)
+│   ├── public/                 # Arquivos estáticos, provas e imagens
+│   │   ├── provas-upe/
+│   │   ├── provas-upe-corrigidas/
+│   │   └── provas-upe-lote-01/
+│   │
+│   ├── src/
+│   │   ├── components/         # Componentes reutilizáveis da interface
+│   │   ├── hooks/              # Hooks personalizados do React
+│   │   ├── pages/              # Páginas da aplicação
+│   │   │   └── simulados/      # Telas relacionadas aos simulados
+│   │   ├── services/           # Comunicação com a API e serviços da aplicação
+│   │   ├── types/              # Tipagens e interfaces TypeScript
+│   │   ├── App.tsx             # Rotas e estrutura principal da aplicação
+│   │   ├── main.tsx            # Ponto de entrada do frontend
+│   │   └── utils.ts            # Funções utilitárias
+│   │
+│   ├── .env.example            # Exemplo de variáveis de ambiente
+│   ├── package.json            # Dependências e scripts do frontend
+│   └── vite.config.ts          # Configurações do Vite
+│
+├── src/                        # Backend (Java + Spring Boot)
+│   ├── main/
+│   │   ├── java/br/edu/upe/passa/
+│   │   │   ├── controller/     # Controladores e endpoints da API
+│   │   │   ├── entity/         # Entidades do banco de dados
+│   │   │   │   ├── Enum/       # Enumerações
+│   │   │   │   └── dto/        # Objetos de transferência de dados
+│   │   │   ├── exception/      # Tratamento de exceções
+│   │   │   ├── repository/     # Acesso e operações no banco de dados
+│   │   │   ├── security/       # Autenticação, autorização e JWT
+│   │   │   └── service/        # Regras de negócio da aplicação
+│   │   │       └── impl/       # Implementações dos serviços
+│   │   │
+│   │   └── resources/
+│   │       └── application.properties
+│   │
+│   └── test/                   # Testes automatizados do backend
+│
+├── pom.xml                     # Dependências e configurações do Maven
+├── mvnw                        # Script do Maven Wrapper (Linux/macOS)
+├── mvnw.cmd                    # Script do Maven Wrapper (Windows)
+├── testar-api.sh               # Script auxiliar para testes da API
+├── .gitignore                  # Arquivos e pastas ignorados pelo Git
+└── README.md                   # Documentação do projeto
+```
+
+<br><br>
+
+## 👤 Equipe do projeto
+A plataforma foi desenvolvida durante a realização de um projeto da disciplina de Programação para Web, no quarto período de Engenharia de Software (2026). O objetivo foi criar uma API Rest completamente funcional com o framework Spring Boot, com a implementação das camadas de excessão e segurança completas, alén da estrutura básica. A equipe responsável pelo projeto foi composta por:
+
+* **[João Barreto](https://github.com/joaobcs)** -> scrum master
+  
+* **[Felipe Feliciano](https://github.com/felipefelicianolopes)** -> Idealizador e engenheiro de requisitos
+  
+* **[Elisson Rocha](https://github.com/elissonrochaa)** -> Discente responsável de Prog. Web e orientador geral
