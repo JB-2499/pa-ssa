@@ -1,9 +1,7 @@
+
 package br.edu.upe.passa.controller;
 
-import br.edu.upe.passa.entity.Alternativa;
-import br.edu.upe.passa.entity.Prova;
 import br.edu.upe.passa.entity.Questao;
-import br.edu.upe.passa.entity.Topico;
 import br.edu.upe.passa.entity.dto.QuestaoRequestDTO;
 import br.edu.upe.passa.entity.dto.QuestaoResponseDTO;
 import br.edu.upe.passa.service.QuestaoService;
@@ -13,7 +11,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -28,6 +25,7 @@ public class QuestaoController {
         List<QuestaoResponseDTO> questoes = questaoService.listarTodas().stream()
                 .map(QuestaoResponseDTO::fromEntity)
                 .toList();
+
         return ResponseEntity.ok(questoes);
     }
 
@@ -39,8 +37,11 @@ public class QuestaoController {
     }
 
     @PostMapping
-    public ResponseEntity<QuestaoResponseDTO> salvar(@Valid @RequestBody QuestaoRequestDTO dto) {
-        Questao salva = questaoService.salvar(toEntity(dto));
+    public ResponseEntity<QuestaoResponseDTO> salvar(
+            @Valid @RequestBody QuestaoRequestDTO dto) {
+
+        Questao salva = questaoService.salvar(dto);
+
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(QuestaoResponseDTO.fromEntity(salva));
     }
@@ -50,7 +51,8 @@ public class QuestaoController {
             @PathVariable Integer id,
             @Valid @RequestBody QuestaoRequestDTO dto) {
 
-        Questao atualizada = questaoService.atualizar(id, toEntity(dto));
+        Questao atualizada = questaoService.atualizar(id, dto);
+
         return ResponseEntity.ok(QuestaoResponseDTO.fromEntity(atualizada));
     }
 
@@ -58,36 +60,5 @@ public class QuestaoController {
     public ResponseEntity<Void> excluir(@PathVariable Integer id) {
         questaoService.excluir(id);
         return ResponseEntity.noContent().build();
-    }
-
-    private Questao toEntity(QuestaoRequestDTO dto) {
-        Prova prova = new Prova();
-        prova.setId(dto.provaId());
-
-        Topico topico = new Topico();
-        topico.setId(dto.topicoId());
-
-        Questao questao = new Questao();
-        questao.setNumero(dto.numero());
-        questao.setEnunciado(dto.enunciado());
-        questao.setLetraCorreta(dto.letraCorreta());
-        questao.setImagemUrl(dto.imagemUrl());
-        questao.setProva(prova);
-        questao.setTopico(topico);
-
-        List<Alternativa> alternativas = new ArrayList<>(
-                dto.alternativas().stream()
-                        .map(altDto -> {
-                            Alternativa alternativa = new Alternativa();
-                            alternativa.setLetra(altDto.letra());
-                            alternativa.setTexto(altDto.texto());
-                            alternativa.setQuestao(questao);
-                            return alternativa;
-                        })
-                        .toList()
-        );
-        questao.setAlternativas(alternativas);
-
-        return questao;
     }
 }

@@ -2,14 +2,15 @@ package br.edu.upe.passa.service.impl;
 
 import br.edu.upe.passa.entity.Area;
 import br.edu.upe.passa.entity.Disciplina;
+import br.edu.upe.passa.entity.dto.DisciplinaRequestDTO;
 import br.edu.upe.passa.repository.AreaRepository;
 import br.edu.upe.passa.repository.DisciplinaRepository;
 import br.edu.upe.passa.service.DisciplinaService;
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -39,20 +40,16 @@ public class DisciplinaServiceImpl implements DisciplinaService {
 
     @Override
     @Transactional
-    public Disciplina salvar(Disciplina disciplina) {
+    public Disciplina salvar(DisciplinaRequestDTO dto) {
 
-        if (disciplina.getArea() == null) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "A disciplina precisa estar vinculada a uma área"
-            );
-        }
-
-        Area area = areaRepository.findById(disciplina.getArea().getId())
+        Area area = areaRepository.findById(dto.areaId())
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Área não encontrada"
                 ));
+
+        Disciplina disciplina = new Disciplina();
+        disciplina.setNome(dto.nome());
         disciplina.setArea(area);
 
         return disciplinaRepository.save(disciplina);
@@ -60,16 +57,17 @@ public class DisciplinaServiceImpl implements DisciplinaService {
 
     @Override
     @Transactional
-    public Disciplina atualizar(Integer id, Disciplina disciplina) {
+    public Disciplina atualizar(Integer id, DisciplinaRequestDTO dto) {
 
         Disciplina existente = buscarPorId(id);
 
-        existente.setNome(disciplina.getNome());
-        Area area = areaRepository.findById(disciplina.getArea().getId())
+        Area area = areaRepository.findById(dto.areaId())
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Área não encontrada"
                 ));
+
+        existente.setNome(dto.nome());
         existente.setArea(area);
 
         return disciplinaRepository.save(existente);

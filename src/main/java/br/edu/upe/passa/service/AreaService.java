@@ -1,6 +1,8 @@
 package br.edu.upe.passa.service;
 
 import br.edu.upe.passa.entity.Area;
+import br.edu.upe.passa.entity.dto.AreaRequestDTO;
+
 import java.util.List;
 
 public interface AreaService {
@@ -9,9 +11,9 @@ public interface AreaService {
 
     Area buscarPorId(Integer id);
 
-    Area salvar(Area area);
+    Area salvar(AreaRequestDTO dto);
 
-    Area atualizar(Integer id, Area area);
+    Area atualizar(Integer id, AreaRequestDTO dto);
 
     void excluir(Integer id);
 }

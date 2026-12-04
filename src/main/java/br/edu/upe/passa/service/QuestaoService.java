@@ -1,6 +1,9 @@
+
 package br.edu.upe.passa.service;
 
 import br.edu.upe.passa.entity.Questao;
+import br.edu.upe.passa.entity.dto.QuestaoRequestDTO;
+
 import java.util.List;
 
 public interface QuestaoService {
@@ -9,9 +12,9 @@ public interface QuestaoService {
 
     Questao buscarPorId(Integer id);
 
-    Questao salvar(Questao questao);
+    Questao salvar(QuestaoRequestDTO dto);
 
-    Questao atualizar(Integer id, Questao questao);
+    Questao atualizar(Integer id, QuestaoRequestDTO dto);
 
     void excluir(Integer id);
 }

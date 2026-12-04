@@ -18,26 +18,32 @@ import java.util.List;
 public class TokenVerificacaoController {
 
     private final TokenVerificacaoService tokenVerificacaoService;
-    private final AutorizacaoService autorizacao;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public TokenVerificacaoResponseDTO gerar(@Valid @RequestBody TokenVerificacaoRequestDTO dto) {
-        autorizacao.exigirDono(dto.usuarioId());
-        TokenVerificacao token = tokenVerificacaoService.gerar(dto.usuarioId(), dto.tipo(), dto.emailNovo());
-        return TokenVerificacaoResponseDTO.fromEntity(token);
+    public TokenVerificacaoResponseDTO gerar(
+            @Valid @RequestBody TokenVerificacaoRequestDTO dto) {
+
+        return TokenVerificacaoResponseDTO.fromEntity(
+                tokenVerificacaoService.gerar(
+                        dto.usuarioId(),
+                        dto.tipo(),
+                        dto.emailNovo()
+                )
+        );
     }
 
-    // Sem checagem de dono: o código (UUID) já é o segredo de quem o recebeu.
     @PatchMapping("/validar/{codigo}")
     public TokenVerificacaoResponseDTO validar(@PathVariable String codigo) {
-        TokenVerificacao token = tokenVerificacaoService.validar(codigo);
-        return TokenVerificacaoResponseDTO.fromEntity(token);
+        return TokenVerificacaoResponseDTO.fromEntity(
+                tokenVerificacaoService.validar(codigo)
+        );
     }
 
     @GetMapping("/usuario/{usuarioId}")
-    public List<TokenVerificacaoResponseDTO> listarPorUsuario(@PathVariable Integer usuarioId) {
-        autorizacao.exigirDono(usuarioId);
+    public List<TokenVerificacaoResponseDTO> listarPorUsuario(
+            @PathVariable Integer usuarioId) {
+
         return tokenVerificacaoService.listarPorUsuario(usuarioId).stream()
                 .map(TokenVerificacaoResponseDTO::fromEntity)
                 .toList();

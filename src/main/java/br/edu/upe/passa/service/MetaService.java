@@ -11,6 +11,8 @@ public interface MetaService {
 
     Meta buscarPorId(Integer id);
 
+    Meta buscarPorIdDoUsuario(Integer id);
+
     List<Meta> listarPorUsuario(Integer usuarioId);
 
     Meta atualizar(Integer id, Integer taxaDesejada, LocalDate dataAlvo);

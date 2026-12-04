@@ -1,24 +1,28 @@
+
 package br.edu.upe.passa.service.impl;
 
+import br.edu.upe.passa.entity.Alternativa;
 import br.edu.upe.passa.entity.Prova;
 import br.edu.upe.passa.entity.Questao;
-import br.edu.upe.passa.entity.Alternativa;
 import br.edu.upe.passa.entity.Topico;
+import br.edu.upe.passa.entity.dto.QuestaoRequestDTO;
 import br.edu.upe.passa.repository.ProvaRepository;
 import br.edu.upe.passa.repository.QuestaoRepository;
 import br.edu.upe.passa.repository.TopicoRepository;
 import br.edu.upe.passa.service.QuestaoService;
 import lombok.RequiredArgsConstructor;
-
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Service
@@ -47,49 +51,70 @@ public class QuestaoServiceImpl implements QuestaoService {
 
     @Override
     @Transactional
-    public Questao salvar(Questao questao) {
+    public Questao salvar(QuestaoRequestDTO dto) {
+        validarAlternativas(dto.alternativas());
 
-        if (questao.getProva() == null || questao.getTopico() == null) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "A questão precisa possuir uma prova e um tópico"
-            );
-        }
+        Questao questao = new Questao();
 
-        if (questao.getAlternativas() == null ||
-                questao.getAlternativas().isEmpty()) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "A questão precisa possuir alternativas"
-            );
-        }
+        preencherQuestao(questao, dto);
 
-        validarLetrasUnicas(questao.getAlternativas());
-        questao.setProva(buscarProva(questao.getProva().getId()));
-        questao.setTopico(buscarTopico(questao.getTopico().getId()));
+        List<Alternativa> alternativas = dto.alternativas().stream()
+                .map(alternativaDTO -> {
+                    Alternativa alternativa = new Alternativa();
+                    alternativa.setLetra(normalizarLetra(alternativaDTO.letra()));
+                    alternativa.setTexto(alternativaDTO.texto());
+                    alternativa.setQuestao(questao);
+                    return alternativa;
+                })
+                .toList();
 
-        for (Alternativa alternativa : questao.getAlternativas()) {
-            alternativa.setQuestao(questao);
-        }
+        questao.setAlternativas(new ArrayList<>(alternativas));
+
+        validarLetraCorreta(questao);
 
         return questaoRepository.save(questao);
     }
 
     @Override
     @Transactional
-    public Questao atualizar(Integer id, Questao questao) {
+    public Questao atualizar(Integer id, QuestaoRequestDTO dto) {
+        validarAlternativas(dto.alternativas());
 
         Questao existente = buscarPorId(id);
-        validarLetrasUnicas(questao.getAlternativas());
 
-        existente.setNumero(questao.getNumero());
-        existente.setEnunciado(questao.getEnunciado());
-        existente.setLetraCorreta(questao.getLetraCorreta());
-        existente.setImagemUrl(questao.getImagemUrl());
-        existente.setProva(buscarProva(questao.getProva().getId()));
-        existente.setTopico(buscarTopico(questao.getTopico().getId()));
+        preencherQuestao(existente, dto);
 
-        atualizarAlternativas(existente, questao.getAlternativas());
+        Map<String, Alternativa> alternativasExistentes =
+                existente.getAlternativas().stream()
+                        .collect(Collectors.toMap(
+                                alternativa -> normalizarLetra(alternativa.getLetra()),
+                                Function.identity()
+                        ));
+
+        List<Alternativa> alternativasAtualizadas = new ArrayList<>();
+
+        for (var alternativaDTO : dto.alternativas()) {
+            String letra = normalizarLetra(alternativaDTO.letra());
+
+            Alternativa alternativa = alternativasExistentes.get(letra);
+
+            if (alternativa != null) {
+                alternativa.setLetra(letra);
+                alternativa.setTexto(alternativaDTO.texto());
+            } else {
+                alternativa = new Alternativa();
+                alternativa.setLetra(letra);
+                alternativa.setTexto(alternativaDTO.texto());
+                alternativa.setQuestao(existente);
+            }
+
+            alternativasAtualizadas.add(alternativa);
+        }
+
+        existente.getAlternativas().clear();
+        existente.getAlternativas().addAll(alternativasAtualizadas);
+
+        validarLetraCorreta(existente);
 
         return questaoRepository.save(existente);
     }
@@ -101,36 +126,59 @@ public class QuestaoServiceImpl implements QuestaoService {
         questaoRepository.delete(questao);
     }
 
-    private void atualizarAlternativas(Questao existente, List<Alternativa> novas) {
-        Map<String, Alternativa> porLetra = existente.getAlternativas().stream()
-                .collect(Collectors.toMap(Alternativa::getLetra, a -> a));
+    private void preencherQuestao(Questao questao, QuestaoRequestDTO dto) {
+        questao.setNumero(dto.numero());
+        questao.setEnunciado(dto.enunciado());
+        questao.setLetraCorreta(normalizarLetra(dto.letraCorreta()));
+        questao.setImagemUrl(dto.imagemUrl());
+        questao.setProva(buscarProva(dto.provaId()));
+        questao.setTopico(buscarTopico(dto.topicoId()));
+    }
 
-        List<String> letrasRecebidas = novas.stream()
-                .map(Alternativa::getLetra)
-                .toList();
-        existente.getAlternativas().removeIf(a -> !letrasRecebidas.contains(a.getLetra()));
-
-        for (Alternativa nova : novas) {
-            Alternativa atual = porLetra.get(nova.getLetra());
-            if (atual != null) {
-                atual.setTexto(nova.getTexto());
-            } else {
-                nova.setQuestao(existente);
-                existente.getAlternativas().add(nova);
-            }
+    private void validarAlternativas(List<?> alternativas) {
+        if (alternativas == null || alternativas.isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "A questão precisa possuir alternativas"
+            );
         }
     }
 
     private void validarLetrasUnicas(List<Alternativa> alternativas) {
         Set<String> letras = new HashSet<>();
+
         for (Alternativa alternativa : alternativas) {
-            if (!letras.add(alternativa.getLetra())) {
+            String letra = normalizarLetra(alternativa.getLetra());
+
+            if (!letras.add(letra)) {
                 throw new ResponseStatusException(
                         HttpStatus.BAD_REQUEST,
-                        "Alternativas com letras repetidas: " + alternativa.getLetra()
+                        "Alternativas com letras repetidas: " + letra
                 );
             }
         }
+    }
+
+    private void validarLetraCorreta(Questao questao) {
+        String letraCorreta = normalizarLetra(questao.getLetraCorreta());
+
+        boolean existe = questao.getAlternativas().stream()
+                .anyMatch(alternativa ->
+                        normalizarLetra(alternativa.getLetra()).equals(letraCorreta)
+                );
+
+        if (!existe) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "A letra correta precisa corresponder a uma das alternativas"
+            );
+        }
+    }
+
+    private String normalizarLetra(String letra) {
+        return letra == null
+                ? ""
+                : letra.trim().toUpperCase(Locale.ROOT);
     }
 
     private Prova buscarProva(Integer id) {

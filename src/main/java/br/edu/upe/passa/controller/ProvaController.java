@@ -24,6 +24,7 @@ public class ProvaController {
         List<ProvaResponseDTO> provas = provaService.listarTodas().stream()
                 .map(ProvaResponseDTO::fromEntity)
                 .toList();
+
         return ResponseEntity.ok(provas);
     }
 
@@ -35,13 +36,11 @@ public class ProvaController {
     }
 
     @PostMapping
-    public ResponseEntity<ProvaResponseDTO> salvar(@Valid @RequestBody ProvaRequestDTO dto) {
-        Prova prova = new Prova();
-        prova.setAno(dto.ano());
-        prova.setSerie(dto.serie());
-        prova.setTempoMinutos(dto.tempoMinutos());
+    public ResponseEntity<ProvaResponseDTO> salvar(
+            @Valid @RequestBody ProvaRequestDTO dto) {
 
-        Prova salva = provaService.salvar(prova);
+        Prova salva = provaService.salvar(dto);
+
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ProvaResponseDTO.fromEntity(salva));
     }

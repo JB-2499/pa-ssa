@@ -7,7 +7,9 @@ import br.edu.upe.passa.entity.SimuladoQuestaoId;
 import br.edu.upe.passa.repository.QuestaoRepository;
 import br.edu.upe.passa.repository.SimuladoQuestaoRepository;
 import br.edu.upe.passa.repository.SimuladoRepository;
+import br.edu.upe.passa.security.AutorizacaoService;
 import br.edu.upe.passa.service.SimuladoQuestaoService;
+import br.edu.upe.passa.service.SimuladoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -23,10 +25,13 @@ public class SimuladoQuestaoServiceImpl implements SimuladoQuestaoService {
     private final SimuladoQuestaoRepository simuladoQuestaoRepository;
     private final SimuladoRepository simuladoRepository;
     private final QuestaoRepository questaoRepository;
+    private final AutorizacaoService autorizacao;
+    private final SimuladoService simuladoService;
 
     @Override
     @Transactional
     public SimuladoQuestao adicionar(Integer simuladoId, Integer questaoId, Integer ordem) {
+        exigirDonoDoSimulado(simuladoId);
         validarOrdem(ordem);
 
         Simulado simulado = simuladoRepository.findById(simuladoId)
@@ -55,6 +60,7 @@ public class SimuladoQuestaoServiceImpl implements SimuladoQuestaoService {
     @Override
     @Transactional(readOnly = true)
     public List<SimuladoQuestao> listarPorSimulado(Integer simuladoId) {
+        exigirDonoDoSimulado(simuladoId);
         if (!simuladoRepository.existsById(simuladoId)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Simulado não encontrado");
         }
@@ -64,6 +70,7 @@ public class SimuladoQuestaoServiceImpl implements SimuladoQuestaoService {
     @Override
     @Transactional
     public SimuladoQuestao atualizarOrdem(Integer simuladoId, Integer questaoId, Integer ordem) {
+        exigirDonoDoSimulado(simuladoId);
         validarOrdem(ordem);
 
         SimuladoQuestao simuladoQuestao = buscar(simuladoId, questaoId);
@@ -80,6 +87,7 @@ public class SimuladoQuestaoServiceImpl implements SimuladoQuestaoService {
     @Override
     @Transactional
     public void remover(Integer simuladoId, Integer questaoId) {
+        exigirDonoDoSimulado(simuladoId);
         simuladoQuestaoRepository.delete(buscar(simuladoId, questaoId));
     }
 
@@ -93,5 +101,12 @@ public class SimuladoQuestaoServiceImpl implements SimuladoQuestaoService {
         if (ordem == null || ordem < 1) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A ordem deve ser maior ou igual a 1");
         }
+    }
+
+    private void exigirDonoDoSimulado(Integer simuladoId) {
+        autorizacao.exigirDono(
+                simuladoService.buscarPorId(simuladoId)
+                        .getUsuario().getId()
+        );
     }
 }
