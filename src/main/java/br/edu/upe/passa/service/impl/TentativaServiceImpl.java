@@ -8,6 +8,7 @@ import br.edu.upe.passa.repository.ProvaRepository;
 import br.edu.upe.passa.repository.SimuladoRepository;
 import br.edu.upe.passa.repository.TentativaRepository;
 import br.edu.upe.passa.repository.UsuarioRepository;
+import br.edu.upe.passa.security.AutorizacaoService;
 import br.edu.upe.passa.service.TentativaService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -23,6 +24,7 @@ import java.util.List;
 public class TentativaServiceImpl implements TentativaService {
 
     private final TentativaRepository tentativaRepository;
+    private final AutorizacaoService autorizacao;
     private final UsuarioRepository usuarioRepository;
     private final SimuladoRepository simuladoRepository;
     private final ProvaRepository provaRepository;
@@ -30,28 +32,37 @@ public class TentativaServiceImpl implements TentativaService {
     @Override
     @Transactional
     public Tentativa iniciar(Integer usuarioId, Integer simuladoId, Integer provaId) {
+        autorizacao.exigirDono(usuarioId);
+
         if ((simuladoId == null) == (provaId == null)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                     "Informe exatamente um entre simuladoId e provaId");
         }
 
         Usuario usuario = usuarioRepository.findById(usuarioId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuário não encontrado"));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Usuário não encontrado"));
 
         Tentativa tentativa = new Tentativa();
         tentativa.setUsuario(usuario);
 
         if (simuladoId != null) {
             Simulado simulado = simuladoRepository.findById(simuladoId)
-                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Simulado não encontrado"));
+                    .orElseThrow(() -> new ResponseStatusException(
+                            HttpStatus.NOT_FOUND, "Simulado não encontrado"));
+
             if (!simulado.getUsuario().getId().equals(usuarioId)) {
                 throw new ResponseStatusException(HttpStatus.FORBIDDEN,
                         "Este simulado pertence a outro usuário");
             }
+
             tentativa.setSimulado(simulado);
+
         } else {
             Prova prova = provaRepository.findById(provaId)
-                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Prova não encontrada"));
+                    .orElseThrow(() -> new ResponseStatusException(
+                            HttpStatus.NOT_FOUND, "Prova não encontrada"));
+
             tentativa.setProva(prova);
         }
 
@@ -61,16 +72,25 @@ public class TentativaServiceImpl implements TentativaService {
     @Override
     @Transactional(readOnly = true)
     public Tentativa buscarPorId(Integer id) {
-        return tentativaRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Tentativa não encontrada"));
+        Tentativa tentativa = tentativaRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Tentativa não encontrada"));
+
+        autorizacao.exigirDono(tentativa.getUsuario().getId());
+
+        return tentativa;
     }
 
     @Override
     @Transactional(readOnly = true)
     public List<Tentativa> listarPorUsuario(Integer usuarioId) {
+        autorizacao.exigirDono(usuarioId);
+
         if (!usuarioRepository.existsById(usuarioId)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuário não encontrado");
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Usuário não encontrado");
         }
+
         return tentativaRepository.findByUsuarioIdOrderByIniciadaEmDesc(usuarioId);
     }
 
@@ -80,10 +100,12 @@ public class TentativaServiceImpl implements TentativaService {
         Tentativa tentativa = buscarPorId(id);
 
         if (tentativa.getFinalizadaEm() != null) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Esta tentativa já foi finalizada");
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "Esta tentativa já foi finalizada");
         }
 
         tentativa.setFinalizadaEm(LocalDateTime.now());
+
         return tentativaRepository.save(tentativa);
     }
 
