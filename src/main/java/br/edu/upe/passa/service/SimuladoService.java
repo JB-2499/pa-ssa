@@ -10,6 +10,8 @@ public interface SimuladoService {
 
     Simulado buscarPorId(Integer id);
 
+    Simulado buscarPorIdDoUsuario(Integer id);
+
     List<Simulado> listarPorUsuario(Integer usuarioId);
 
     Simulado atualizar(Integer id, String nome, Integer tempoLimiteMinutos);
