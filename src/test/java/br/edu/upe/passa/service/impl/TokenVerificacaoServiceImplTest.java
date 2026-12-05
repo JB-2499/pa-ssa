@@ -40,7 +40,7 @@ class TokenVerificacaoServiceImplTest {
         token.setTipo("VERIFICACAO_EMAIL");
         token.setExpiraEm(LocalDateTime.now().plusHours(1));
 
-        when(tokenRepository.findByCodigo("token-teste"))
+        when(tokenRepository.findByCodigoParaAtualizacao("token-teste"))
                 .thenReturn(Optional.of(token));
 
         assertThrows(ResponseStatusException.class,
