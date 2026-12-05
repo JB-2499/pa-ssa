@@ -1,4 +1,3 @@
-
 package br.edu.upe.passa.controller;
 
 import br.edu.upe.passa.entity.dto.TokenVerificacaoRequestDTO;
@@ -29,16 +28,6 @@ public class TokenVerificacaoController {
                         dto.tipo(),
                         dto.emailNovo()
                 )
-        );
-    }
-
-    @PatchMapping("/validar/{codigo}")
-    public TokenVerificacaoResponseDTO validar(
-            @PathVariable String codigo,
-            @RequestParam String tipoEsperado) {
-
-        return TokenVerificacaoResponseDTO.fromEntity(
-                tokenVerificacaoService.validar(codigo, tipoEsperado)
         );
     }
 
