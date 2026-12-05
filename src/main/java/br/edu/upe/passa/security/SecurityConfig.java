@@ -1,4 +1,3 @@
-
 package br.edu.upe.passa.security;
 
 import lombok.RequiredArgsConstructor;
@@ -42,9 +41,11 @@ public class SecurityConfig {
                 .formLogin(AbstractHttpConfigurer::disable)
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(a -> a
+
                         .requestMatchers(HttpMethod.POST,
                                 "/api/auth/login",
-                                "/api/usuarios").permitAll()
+                                "/api/usuarios",
+                                "/api/usuarios/confirmar-email").permitAll()
 
                         .requestMatchers("/api/tokens/**").authenticated()
 

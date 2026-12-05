@@ -1,7 +1,5 @@
 package br.edu.upe.passa.controller;
 
-import br.edu.upe.passa.entity.Usuario;
-import br.edu.upe.passa.entity.dto.RedefinirSenhaRequestDTO;
 import br.edu.upe.passa.entity.dto.UsuarioPerfilRequestDTO;
 import br.edu.upe.passa.entity.dto.UsuarioRequestDTO;
 import br.edu.upe.passa.entity.dto.UsuarioResponseDTO;
@@ -53,14 +51,6 @@ public class UsuarioController {
         return UsuarioResponseDTO.fromEntity(
                 usuarioService.confirmarEmail(codigo)
         );
-    }
-
-    @PostMapping("/redefinir-senha")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void redefinirSenha(
-            @Valid @RequestBody RedefinirSenhaRequestDTO dto) {
-
-        usuarioService.redefinirSenha(dto.codigo(), dto.novaSenha());
     }
 
     @PostMapping("/trocar-email")
