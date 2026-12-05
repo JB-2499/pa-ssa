@@ -1,7 +1,5 @@
 package br.edu.upe.passa.controller;
 
-import br.edu.upe.passa.entity.Disciplina;
-import br.edu.upe.passa.entity.Topico;
 import br.edu.upe.passa.entity.dto.TopicoRequestDTO;
 import br.edu.upe.passa.entity.dto.TopicoResponseDTO;
 import br.edu.upe.passa.service.TopicoService;
@@ -22,10 +20,11 @@ public class TopicoController {
 
     @GetMapping
     public ResponseEntity<List<TopicoResponseDTO>> listarTodos() {
-        List<TopicoResponseDTO> topicos = topicoService.listarTodos().stream()
-                .map(TopicoResponseDTO::fromEntity)
-                .toList();
-        return ResponseEntity.ok(topicos);
+        return ResponseEntity.ok(
+                topicoService.listarTodos().stream()
+                        .map(TopicoResponseDTO::fromEntity)
+                        .toList()
+        );
     }
 
     @GetMapping("/{id}")
@@ -36,10 +35,11 @@ public class TopicoController {
     }
 
     @PostMapping
-    public ResponseEntity<TopicoResponseDTO> salvar(@Valid @RequestBody TopicoRequestDTO dto) {
-        Topico salvo = topicoService.salvar(toEntity(dto));
+    public ResponseEntity<TopicoResponseDTO> salvar(
+            @Valid @RequestBody TopicoRequestDTO dto) {
+
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(TopicoResponseDTO.fromEntity(salvo));
+                .body(TopicoResponseDTO.fromEntity(topicoService.salvar(dto)));
     }
 
     @PutMapping("/{id}")
@@ -47,23 +47,14 @@ public class TopicoController {
             @PathVariable Integer id,
             @Valid @RequestBody TopicoRequestDTO dto) {
 
-        Topico atualizado = topicoService.atualizar(id, toEntity(dto));
-        return ResponseEntity.ok(TopicoResponseDTO.fromEntity(atualizado));
+        return ResponseEntity.ok(
+                TopicoResponseDTO.fromEntity(topicoService.atualizar(id, dto))
+        );
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> excluir(@PathVariable Integer id) {
         topicoService.excluir(id);
         return ResponseEntity.noContent().build();
-    }
-
-    private Topico toEntity(TopicoRequestDTO dto) {
-        Disciplina disciplina = new Disciplina();
-        disciplina.setId(dto.disciplinaId());
-
-        Topico topico = new Topico();
-        topico.setNome(dto.nome());
-        topico.setDisciplina(disciplina);
-        return topico;
     }
 }

@@ -41,18 +41,28 @@ public class SecurityConfig {
                 .formLogin(AbstractHttpConfigurer::disable)
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(a -> a
-                        .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/usuarios").permitAll()
+
+                        .requestMatchers(HttpMethod.POST,
+                                "/api/auth/login",
+                                "/api/usuarios",
+                                "/api/usuarios/confirmar-email").permitAll()
+
+                        .requestMatchers("/api/tokens/**").authenticated()
+
                         .requestMatchers(HttpMethod.GET, "/api/usuarios").hasRole("ADMIN")
+
                         .requestMatchers(HttpMethod.POST, CONTEUDO).hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, CONTEUDO).hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PATCH, CONTEUDO).hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, CONTEUDO).hasRole("ADMIN")
+
                         .anyRequest().authenticated())
                 .exceptionHandling(e -> e
                         .authenticationEntryPoint(erroHandler)
                         .accessDeniedHandler(erroHandler))
                 .addFilterBefore(new JwtAuthenticationFilter(jwtService),
                         UsernamePasswordAuthenticationFilter.class);
+
         return http.build();
     }
 

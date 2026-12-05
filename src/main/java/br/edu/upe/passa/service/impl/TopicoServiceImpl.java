@@ -2,6 +2,7 @@ package br.edu.upe.passa.service.impl;
 
 import br.edu.upe.passa.entity.Disciplina;
 import br.edu.upe.passa.entity.Topico;
+import br.edu.upe.passa.entity.dto.TopicoRequestDTO;
 import br.edu.upe.passa.repository.DisciplinaRepository;
 import br.edu.upe.passa.repository.TopicoRepository;
 import br.edu.upe.passa.service.TopicoService;
@@ -40,20 +41,16 @@ public class TopicoServiceImpl implements TopicoService {
 
     @Override
     @Transactional
-    public Topico salvar(Topico topico) {
+    public Topico salvar(TopicoRequestDTO dto) {
 
-        if (topico.getDisciplina() == null) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "O tópico precisa estar vinculado a uma disciplina"
-            );
-        }
-
-        Disciplina disciplina = disciplinaRepository.findById(topico.getDisciplina().getId())
+        Disciplina disciplina = disciplinaRepository.findById(dto.disciplinaId())
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Disciplina não encontrada"
                 ));
+
+        Topico topico = new Topico();
+        topico.setNome(dto.nome());
         topico.setDisciplina(disciplina);
 
         return topicoRepository.save(topico);
@@ -61,16 +58,17 @@ public class TopicoServiceImpl implements TopicoService {
 
     @Override
     @Transactional
-    public Topico atualizar(Integer id, Topico topico) {
+    public Topico atualizar(Integer id, TopicoRequestDTO dto) {
 
         Topico existente = buscarPorId(id);
 
-        existente.setNome(topico.getNome());
-        Disciplina disciplina = disciplinaRepository.findById(topico.getDisciplina().getId())
+        Disciplina disciplina = disciplinaRepository.findById(dto.disciplinaId())
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Disciplina não encontrada"
                 ));
+
+        existente.setNome(dto.nome());
         existente.setDisciplina(disciplina);
 
         return topicoRepository.save(existente);

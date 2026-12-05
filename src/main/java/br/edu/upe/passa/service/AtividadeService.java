@@ -11,6 +11,8 @@ public interface AtividadeService {
 
     Atividade buscarPorId(Integer id);
 
+    Atividade buscarPorIdDoUsuario(Integer id);
+
     List<Atividade> listarPorUsuario(Integer usuarioId);
 
     void deletar(Integer id);

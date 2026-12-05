@@ -24,6 +24,7 @@ public class AreaController {
         List<AreaResponseDTO> areas = areaService.listarTodas().stream()
                 .map(AreaResponseDTO::fromEntity)
                 .toList();
+
         return ResponseEntity.ok(areas);
     }
 
@@ -35,8 +36,11 @@ public class AreaController {
     }
 
     @PostMapping
-    public ResponseEntity<AreaResponseDTO> salvar(@Valid @RequestBody AreaRequestDTO dto) {
-        Area salva = areaService.salvar(toEntity(dto));
+    public ResponseEntity<AreaResponseDTO> salvar(
+            @Valid @RequestBody AreaRequestDTO dto) {
+
+        Area salva = areaService.salvar(dto);
+
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(AreaResponseDTO.fromEntity(salva));
     }
@@ -46,7 +50,8 @@ public class AreaController {
             @PathVariable Integer id,
             @Valid @RequestBody AreaRequestDTO dto) {
 
-        Area atualizada = areaService.atualizar(id, toEntity(dto));
+        Area atualizada = areaService.atualizar(id, dto);
+
         return ResponseEntity.ok(AreaResponseDTO.fromEntity(atualizada));
     }
 
@@ -54,11 +59,5 @@ public class AreaController {
     public ResponseEntity<Void> excluir(@PathVariable Integer id) {
         areaService.excluir(id);
         return ResponseEntity.noContent().build();
-    }
-
-    private Area toEntity(AreaRequestDTO dto) {
-        Area area = new Area();
-        area.setNome(dto.nome());
-        return area;
     }
 }
