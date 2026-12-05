@@ -1,3 +1,4 @@
+
 package br.edu.upe.passa.service.impl;
 
 import br.edu.upe.passa.entity.TokenVerificacao;
@@ -34,7 +35,6 @@ class TokenVerificacaoServiceImplTest {
 
     @Test
     void tokenDeVerificacaoEmail_naoPodeSerUsadoParaResetSenha() {
-        // Arrange: prepara um token de verificação de e-mail
         TokenVerificacao token = new TokenVerificacao();
         token.setCodigo("token-teste");
         token.setTipo("VERIFICACAO_EMAIL");
@@ -57,7 +57,7 @@ class TokenVerificacaoServiceImplTest {
         token.setTipo("RESET_SENHA");
         token.setExpiraEm(LocalDateTime.now().plusHours(1));
 
-        when(tokenRepository.findByCodigo("token-correto"))
+        when(tokenRepository.findByCodigoParaAtualizacao("token-correto"))
                 .thenReturn(Optional.of(token));
 
         when(tokenRepository.save(token))
@@ -78,7 +78,7 @@ class TokenVerificacaoServiceImplTest {
         token.setExpiraEm(LocalDateTime.now().plusHours(1));
         token.setUsadoEm(LocalDateTime.now());
 
-        when(tokenRepository.findByCodigo("token-usado"))
+        when(tokenRepository.findByCodigoParaAtualizacao("token-usado"))
                 .thenReturn(Optional.of(token));
 
         assertThrows(ResponseStatusException.class,
@@ -94,7 +94,7 @@ class TokenVerificacaoServiceImplTest {
         token.setTipo("RESET_SENHA");
         token.setExpiraEm(LocalDateTime.now().minusHours(1));
 
-        when(tokenRepository.findByCodigo("token-expirado"))
+        when(tokenRepository.findByCodigoParaAtualizacao("token-expirado"))
                 .thenReturn(Optional.of(token));
 
         assertThrows(ResponseStatusException.class,
