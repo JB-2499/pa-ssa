@@ -1,3 +1,4 @@
+
 package br.edu.upe.passa.service.impl;
 
 import br.edu.upe.passa.entity.TokenVerificacao;
@@ -36,13 +37,16 @@ public class TokenVerificacaoServiceImpl implements TokenVerificacaoService {
         autorizacao.exigirDono(usuarioId);
 
         if (!TIPOS_VALIDOS.contains(tipo)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "Tipo de token inválido. Valores aceitos: " + TIPOS_VALIDOS);
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Tipo de token inválido. Valores aceitos: " + TIPOS_VALIDOS
+            );
         }
 
         Usuario usuario = usuarioRepository.findById(usuarioId)
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Usuário não encontrado"));
+                        HttpStatus.NOT_FOUND, "Usuário não encontrado"
+                ));
 
         TokenVerificacao token = new TokenVerificacao();
         token.setUsuario(usuario);
@@ -56,22 +60,40 @@ public class TokenVerificacaoServiceImpl implements TokenVerificacaoService {
 
     @Override
     @Transactional
-    public TokenVerificacao validar(String codigo) {
+    public TokenVerificacao validar(String codigo, String tipoEsperado) {
+
+        if (!TIPOS_VALIDOS.contains(tipoEsperado)) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "Tipo de operação inválido"
+            );
+        }
+
         TokenVerificacao token = tokenVerificacaoRepository.findByCodigo(codigo)
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Token não encontrado"));
+                        HttpStatus.NOT_FOUND, "Token não encontrado"
+                ));
+
+        if (!tipoEsperado.equals(token.getTipo())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Tipo de token incompatível com a operação"
+            );
+        }
 
         if (token.getUsadoEm() != null) {
             throw new ResponseStatusException(
-                    HttpStatus.CONFLICT, "Este token já foi utilizado");
+                    HttpStatus.CONFLICT, "Este token já foi utilizado"
+            );
         }
 
-        if (token.getExpiraEm().isBefore(LocalDateTime.now())) {
+        if (!token.getExpiraEm().isAfter(LocalDateTime.now())) {
             throw new ResponseStatusException(
-                    HttpStatus.GONE, "Este token expirou");
+                    HttpStatus.GONE, "Este token expirou"
+            );
         }
 
         token.setUsadoEm(LocalDateTime.now());
+
         return tokenVerificacaoRepository.save(token);
     }
 
@@ -83,7 +105,8 @@ public class TokenVerificacaoServiceImpl implements TokenVerificacaoService {
 
         if (!usuarioRepository.existsById(usuarioId)) {
             throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND, "Usuário não encontrado");
+                    HttpStatus.NOT_FOUND, "Usuário não encontrado"
+            );
         }
 
         return tokenVerificacaoRepository.findByUsuarioId(usuarioId);
