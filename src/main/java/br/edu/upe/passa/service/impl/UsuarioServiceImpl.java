@@ -133,6 +133,10 @@ public class UsuarioServiceImpl implements UsuarioService {
         TokenVerificacao token =
                 tokenVerificacaoService.validar(codigo, "TROCA_EMAIL");
 
+        Integer usuarioId = token.getUsuario().getId();
+
+        autorizacao.exigirDono(usuarioId);
+
         Usuario usuario = buscarUsuarioDoToken(token);
 
         String emailNovo = token.getEmailNovo();

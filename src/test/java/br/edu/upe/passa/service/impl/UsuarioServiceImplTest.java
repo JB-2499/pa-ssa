@@ -1,4 +1,3 @@
-
 package br.edu.upe.passa.service.impl;
 
 import br.edu.upe.passa.entity.TokenVerificacao;
@@ -177,8 +176,38 @@ class UsuarioServiceImplTest {
         verify(tokenVerificacaoService)
                 .validar("token-teste", "TROCA_EMAIL");
 
+        verify(autorizacao).exigirDono(1);
         verify(usuarioRepository).existsByEmail("novo@email.com");
         verify(usuarioRepository).save(usuario);
+    }
+
+    @Test
+    void trocarEmail_comTokenDeOutroUsuario_deveRejeitar() {
+        Usuario outroUsuario = criarUsuario();
+        outroUsuario.setId(2);
+
+        TokenVerificacao token =
+                criarToken(outroUsuario, "novo@email.com");
+
+        when(tokenVerificacaoService.validar(
+                "token-teste", "TROCA_EMAIL"))
+                .thenReturn(token);
+
+        doThrow(new ResponseStatusException(
+                HttpStatus.FORBIDDEN,
+                "Você só pode acessar os seus próprios dados"
+        )).when(autorizacao).exigirDono(2);
+
+        ResponseStatusException exception = assertThrows(
+                ResponseStatusException.class,
+                () -> service.trocarEmail("token-teste")
+        );
+
+        assertEquals(HttpStatus.FORBIDDEN, exception.getStatusCode());
+
+        verify(autorizacao).exigirDono(2);
+        verify(usuarioRepository, never()).save(any());
+        verify(usuarioRepository, never()).existsByEmail(anyString());
     }
 
     @Test
