@@ -1,3 +1,4 @@
+
 package br.edu.upe.passa.controller;
 
 import br.edu.upe.passa.entity.dto.TokenVerificacaoRequestDTO;
@@ -7,8 +8,6 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/tokens")
@@ -29,14 +28,5 @@ public class TokenVerificacaoController {
                         dto.emailNovo()
                 )
         );
-    }
-
-    @GetMapping("/usuario/{usuarioId}")
-    public List<TokenVerificacaoResponseDTO> listarPorUsuario(
-            @PathVariable Integer usuarioId) {
-
-        return tokenVerificacaoService.listarPorUsuario(usuarioId).stream()
-                .map(TokenVerificacaoResponseDTO::fromEntity)
-                .toList();
     }
 }
