@@ -3,6 +3,7 @@ package br.edu.upe.passa.service.impl;
 import br.edu.upe.passa.entity.Usuario;
 import br.edu.upe.passa.entity.dto.UsuarioRequestDTO;
 import br.edu.upe.passa.repository.UsuarioRepository;
+import br.edu.upe.passa.security.AutorizacaoService;
 import br.edu.upe.passa.service.UsuarioService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -23,6 +24,8 @@ public class UsuarioServiceImpl implements UsuarioService {
     private final UsuarioRepository usuarioRepository;
 
     private final PasswordEncoder passwordEncoder;
+
+    private final AutorizacaoService autorizacao;
 
     @Override
     @Transactional
@@ -60,6 +63,8 @@ public class UsuarioServiceImpl implements UsuarioService {
     @Override
     @Transactional(readOnly = true)
     public Usuario buscarPorId(Integer id) {
+        autorizacao.exigirDono(id);
+
         return usuarioRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuário não encontrado"));
     }
@@ -72,28 +77,28 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     @Override
     @Transactional
-    public Usuario atualizar(Integer id, Usuario usuarioAtualizado) {
-        Usuario usuarioExistente = buscarPorId(id);
+    public Usuario atualizar(Integer id, UsuarioRequestDTO dto) {
+        Usuario usuario = buscarPorId(id);
 
-        validarSerie(usuarioAtualizado.getSerie());
+        validarSerie(dto.serie());
 
-        if (!usuarioExistente.getEmail().equals(usuarioAtualizado.getEmail())
-                && usuarioRepository.existsByEmail(usuarioAtualizado.getEmail())) {
+        if (!usuario.getEmail().equals(dto.email())
+                && usuarioRepository.existsByEmail(dto.email())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Já existe um usuário cadastrado com este email");
         }
-        if (!usuarioExistente.getNomeUsuario().equals(usuarioAtualizado.getNomeUsuario())
-                && usuarioRepository.existsByNomeUsuario(usuarioAtualizado.getNomeUsuario())) {
+        if (!usuario.getNomeUsuario().equals(dto.nomeUsuario())
+                && usuarioRepository.existsByNomeUsuario(dto.nomeUsuario())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Este nome de usuário já está em uso");
         }
 
-        usuarioExistente.setNomeUsuario(usuarioAtualizado.getNomeUsuario());
-        usuarioExistente.setEmail(usuarioAtualizado.getEmail());
-        usuarioExistente.setDataNascimento(usuarioAtualizado.getDataNascimento());
-        usuarioExistente.setEscola(usuarioAtualizado.getEscola());
-        usuarioExistente.setSerie(usuarioAtualizado.getSerie());
-        usuarioExistente.setSenhaHash(usuarioAtualizado.getSenhaHash());
+        usuario.setNomeUsuario(dto.nomeUsuario());
+        usuario.setEmail(dto.email());
+        usuario.setSenhaHash(passwordEncoder.encode(dto.senha()));
+        usuario.setDataNascimento(dto.dataNascimento());
+        usuario.setEscola(dto.escola());
+        usuario.setSerie(dto.serie());
 
-        return usuarioRepository.save(usuarioExistente);
+        return usuarioRepository.save(usuario);
     }
 
     @Override

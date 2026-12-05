@@ -3,12 +3,10 @@ package br.edu.upe.passa.controller;
 import br.edu.upe.passa.entity.dto.UsuarioRequestDTO;
 import br.edu.upe.passa.entity.dto.UsuarioResponseDTO;
 import br.edu.upe.passa.entity.Usuario;
-import br.edu.upe.passa.security.AutorizacaoService;
 import br.edu.upe.passa.service.UsuarioService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,8 +17,6 @@ import java.util.List;
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
-    private final PasswordEncoder passwordEncoder;
-    private final AutorizacaoService autorizacao;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -38,29 +34,17 @@ public class UsuarioController {
 
     @GetMapping("/{id}")
     public UsuarioResponseDTO buscarPorId(@PathVariable Integer id) {
-        autorizacao.exigirDono(id);
         return UsuarioResponseDTO.fromEntity(usuarioService.buscarPorId(id));
     }
 
     @PutMapping("/{id}")
     public UsuarioResponseDTO atualizar(@PathVariable Integer id, @Valid @RequestBody UsuarioRequestDTO dto) {
-        autorizacao.exigirDono(id);
-        Usuario usuarioAtualizado = new Usuario();
-        usuarioAtualizado.setNomeUsuario(dto.nomeUsuario());
-        usuarioAtualizado.setEmail(dto.email());
-        usuarioAtualizado.setSenhaHash(passwordEncoder.encode(dto.senha()));
-        usuarioAtualizado.setDataNascimento(dto.dataNascimento());
-        usuarioAtualizado.setEscola(dto.escola());
-        usuarioAtualizado.setSerie(dto.serie());
-
-        Usuario salvo = usuarioService.atualizar(id, usuarioAtualizado);
-        return UsuarioResponseDTO.fromEntity(salvo);
+        return UsuarioResponseDTO.fromEntity(usuarioService.atualizar(id, dto));
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deletar(@PathVariable Integer id) {
-        autorizacao.exigirDono(id);
         usuarioService.deletar(id);
     }
 }

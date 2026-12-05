@@ -13,7 +13,7 @@ public interface UsuarioService {
 
     List<Usuario> listarTodos();
 
-    Usuario atualizar(Integer id, Usuario usuarioAtualizado);
+    Usuario atualizar(Integer id, UsuarioRequestDTO dto);
 
     void deletar(Integer id);
 }
