@@ -39,15 +39,40 @@ public class TokenVerificacaoServiceImpl implements TokenVerificacaoService {
         if (!TIPOS_VALIDOS.contains(tipo)) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "Tipo de token inválido. Valores aceitos: " + TIPOS_VALIDOS
+                    "Tipo de token inválido"
             );
         }
 
-        if ("TROCA_EMAIL".equals(tipo)
-                && (emailNovo == null || emailNovo.isBlank())) {
+        // A recuperação de senha terá um fluxo próprio,
+        // pois precisa funcionar para usuários não autenticados.
+        if ("RESET_SENHA".equals(tipo)) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "O novo e-mail é obrigatório para este tipo de token"
+                    "A recuperação de senha deve utilizar o fluxo específico"
+            );
+        }
+
+        if ("TROCA_EMAIL".equals(tipo)) {
+
+            if (emailNovo == null || emailNovo.isBlank()) {
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "O novo e-mail é obrigatório"
+                );
+            }
+
+            if (usuarioRepository.existsByEmail(emailNovo)) {
+                throw new ResponseStatusException(
+                        HttpStatus.CONFLICT,
+                        "Este e-mail já está cadastrado"
+                );
+            }
+
+        } else if (emailNovo != null && !emailNovo.isBlank()) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Este tipo de token não aceita um novo e-mail"
             );
         }
 
